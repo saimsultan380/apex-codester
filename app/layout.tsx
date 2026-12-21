@@ -2,8 +2,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteFrame } from "@/components/layout/site-frame";
 import { PRELOADER_STORAGE_KEY, site } from "@/content/site";
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import { Geist, Instrument_Serif, Syne } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geist = Geist({
@@ -39,25 +39,22 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const jar = await cookies();
-  const preloaderDone = jar.get(PRELOADER_STORAGE_KEY)?.value === "1";
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       data-theme="dark"
-      data-preloader={preloaderDone ? "done" : undefined}
       suppressHydrationWarning
       className={`${geist.variable} ${syne.variable} ${instrument.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="flex min-h-svh flex-col font-sans">
+        <Script id="apex-preloader" strategy="beforeInteractive">
+          {`try{if(sessionStorage.getItem("${PRELOADER_STORAGE_KEY}")==="1")document.documentElement.dataset.preloader="done"}catch(e){}`}
+        </Script>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteFrame footer={<SiteFooter />} skipPreloader={preloaderDone}>
-          {children}
-        </SiteFrame>
+        <SiteFrame footer={<SiteFooter />}>{children}</SiteFrame>
       </body>
     </html>
   );
