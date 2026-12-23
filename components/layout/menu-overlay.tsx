@@ -2,7 +2,7 @@
 
 import { nav, site } from "@/content/site";
 import { services } from "@/content/services";
-import { cx } from "@/lib/cx";
+import { SocialIcon } from "@/components/ui/social-icon";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import XIcon from "lucide-react/icons/x";
 import Link from "next/link";
@@ -103,7 +103,7 @@ export function MenuOverlay({
                 }}
               >
                 <ul>
-                  {nav.overlay.map((item) => (
+                  {[{ label: "Home", href: "/" }, ...nav.overlay].map((item) => (
                     <li key={item.href} className="overflow-hidden">
                       <motion.div
                         variants={{
@@ -133,7 +133,7 @@ export function MenuOverlay({
                   {services.map((service) => (
                     <li key={service.slug}>
                       <Link
-                        href={`/services/${service.slug}`}
+                        href={`/services/${service.slug}/`}
                         onClick={onClose}
                         className="flex items-baseline justify-between gap-4 py-4 hover:text-accent"
                       >
@@ -152,8 +152,18 @@ export function MenuOverlay({
                     <p className="text-xs uppercase tracking-[0.18em] text-muted">Social</p>
                     <ul className="mt-2 space-y-1">
                       {site.socials.map((social) => (
-                        <li key={social.label} className={cx("text-sm text-muted")}>
-                          {social.label} {social.href}
+                        <li key={social.label}>
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="group inline-flex min-h-10 items-center gap-2.5 rounded-full pr-3 text-sm text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-surface-1 group-hover:border-accent/40">
+                              <SocialIcon label={social.label} />
+                            </span>
+                            {social.label}
+                          </a>
                         </li>
                       ))}
                     </ul>

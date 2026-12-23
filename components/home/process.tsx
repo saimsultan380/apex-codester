@@ -68,7 +68,7 @@ export function Process() {
               </h2>
               <p className="mt-4 max-w-xl text-muted">{processSection.lede}</p>
             </div>
-            <Link href="/process" className="text-sm text-text hover:text-accent">
+            <Link href="/process/" className="text-sm text-text hover:text-accent">
               Read the full process
             </Link>
           </div>

@@ -95,7 +95,7 @@ export function Testimonials() {
               type="button"
               onClick={prev}
               aria-label={testimonials.previous}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-white/30 hover:text-text"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -103,7 +103,7 @@ export function Testimonials() {
               type="button"
               onClick={next}
               aria-label={testimonials.next}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-white/30 hover:text-text"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -128,19 +128,19 @@ export function Testimonials() {
                 className="shrink-0 px-2.5 first:pl-0 last:pr-0"
                 style={{ width: `${100 / perView}%` }}
               >
-                <article className="flex h-full flex-col justify-between rounded-3xl border border-border bg-surface-1/90 p-6 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-white/20 md:p-7">
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-border bg-surface-1/90 p-6 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-text/20 md:p-7">
                   <div>
                     {/* Rating Stars & Service Tag */}
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                      <div className="flex items-center gap-0.5 text-rating" aria-label="5 out of 5 stars">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
-                            className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                            className="h-3.5 w-3.5 fill-current text-rating"
                           />
                         ))}
                       </div>
-                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted">
+                      <span className="rounded-full border border-border bg-text/[0.03] px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted">
                         {item.service}
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export function Testimonials() {
                       <img
                         src={item.avatar}
                         alt={item.name}
-                        className="h-10 w-10 shrink-0 rounded-full border border-white/15 object-cover"
+                        className="h-10 w-10 shrink-0 rounded-full border border-border object-cover"
                         loading="lazy"
                       />
                       <div className="min-w-0">

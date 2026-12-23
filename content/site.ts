@@ -3,37 +3,38 @@ export const site = {
   legalWordmark: "APEX CODESTER",
   description:
     "Apex Codester designs, engineers, and scales web platforms, Shopify stores, and growth systems for ambitious brands across 8+ countries.",
-  email: "hello@apexcodester.com",
+  email: "info@apexcodester.com",
   socials: [
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "X", href: "https://x.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/apex-codester" },
+    { label: "Instagram", href: "https://www.instagram.com/apexcodester?gwpx=MTN0N2hqcDhyaTJn" },
+    { label: "TikTok", href: "https://www.tiktok.com/@apexcodester?_r=1&_t=ZS-96viNIv4JJh" },
   ],
 } as const;
 
 export const nav = {
   primary: [
-    { label: "Work", href: "/work" },
-    { label: "Services", href: "/services" },
-    { label: "About", href: "/about" },
+    { label: "Home", href: "/" },
+    { label: "Work", href: "/work/" },
+    { label: "Services", href: "/services/" },
+    { label: "About", href: "/about/" },
+    { label: "Contact", href: "/contact/" },
   ],
   overlay: [
-    { label: "Work", href: "/work" },
-    { label: "Services", href: "/services" },
-    { label: "About", href: "/about" },
-    { label: "Process", href: "/process" },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
+    { label: "Work", href: "/work/" },
+    { label: "Services", href: "/services/" },
+    { label: "About", href: "/about/" },
+    { label: "Process", href: "/process/" },
+    { label: "Contact", href: "/contact/" },
   ],
   services: [
-    { label: "Web Development", href: "/services/web-development", note: "Design, WordPress, care" },
-    { label: "SEO Management", href: "/services/seo-management", note: "Pages, technical, local" },
-    { label: "Content Writing", href: "/services/content-writing", note: "Site, product, ads" },
-    { label: "E-commerce & Shopify", href: "/services/ecommerce-shopify", note: "Setup, theme, shop" },
-    { label: "Business Solutions", href: "/services/business-solutions", note: "Registration, sourcing" },
-    { label: "Ads Management", href: "/services/ads-management", note: "Google, Meta, email" },
+    { label: "Web Development", href: "/services/web-development/", note: "Design, WordPress, care" },
+    { label: "SEO Management", href: "/services/seo-management/", note: "Pages, technical, local" },
+    { label: "Content Writing", href: "/services/content-writing/", note: "Site, product, ads" },
+    { label: "E-commerce & Shopify", href: "/services/ecommerce-shopify/", note: "Setup, theme, shop" },
+    { label: "Business Solutions", href: "/services/business-solutions/", note: "Registration, sourcing" },
+    { label: "Ads Management", href: "/services/ads-management/", note: "Google, Meta, email" },
   ],
-  talk: { label: "Let's talk", href: "/contact" },
+  talk: { label: "Let's talk", href: "/contact/" },
   menuOpen: "Open menu",
   menuClose: "Close menu",
 } as const;
@@ -45,10 +46,10 @@ export const preloaderCopy = {
 
 export const hero = {
   eyebrow: "Software & Growth Studio · 5+ Years",
-  title: "Engineered to last.",
+  title: "Websites that work.",
   accent: "Built to grow.",
-  sub: "Apex Codester designs, engineers, and scales high-converting web platforms, custom software, and growth systems for brands across 8+ countries.",
-  primaryCta: { label: "Start a project", href: "/contact" },
+  sub: "We build websites, Shopify stores and custom software for teams in 8+ countries. Our SEO, content and advertising specialists help customers find you after launch.",
+  primaryCta: { label: "Start a project", href: "/contact/" },
   secondaryCta: { label: "View our work" },
   showreelTitle: "Showreel",
   showreelBody:

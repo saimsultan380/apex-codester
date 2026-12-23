@@ -9,7 +9,7 @@ export function HeroActions() {
     <div className="mt-5 flex flex-col gap-3.5 sm:mt-6">
       {/* Action Buttons */}
       <div className="flex flex-wrap items-center gap-3.5">
-        <ButtonLink href={hero.primaryCta.href} variant="white">
+        <ButtonLink href={hero.primaryCta.href} variant="contrast">
           {hero.primaryCta.label}
         </ButtonLink>
         <ButtonLink href="/#work" variant="glass">
@@ -31,7 +31,7 @@ export function HeroActions() {
               key={avatar.src}
               src={avatar.src}
               alt={avatar.alt}
-              className="h-8 w-8 rounded-full border-2 border-[#07080b] object-cover shadow-md"
+              className="h-8 w-8 rounded-full border-2 border-bg object-cover shadow-md"
               loading="eager"
             />
           ))}
@@ -39,16 +39,16 @@ export function HeroActions() {
 
         <div className="text-xs">
           <div className="flex items-center gap-1.5">
-            <div className="flex text-[0.72rem] text-amber-400">
+            <div className="flex text-[0.72rem] text-rating">
               <span>★</span>
               <span>★</span>
               <span>★</span>
               <span>★</span>
               <span>★</span>
             </div>
-            <span className="font-mono text-[0.7rem] font-semibold text-white">5.0</span>
+            <span className="font-mono text-[0.7rem] font-semibold text-text">5.0</span>
           </div>
-          <p className="mt-0.5 text-[0.7rem] text-white/60">
+          <p className="mt-0.5 text-[0.7rem] text-muted">
             Trusted by founders and product leaders worldwide
           </p>
         </div>
@@ -67,9 +67,9 @@ export function ScrollHint() {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         lenis?.scrollTo("#clients", { duration: reduce ? 0 : 0.9 });
       }}
-      className="group inline-flex items-center gap-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
+      className="group inline-flex items-center gap-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-muted transition-colors hover:text-text"
     >
-      <span className="flex h-6 w-4 items-start justify-center rounded-full border border-white/20 p-0.5 transition-colors group-hover:border-white/50">
+      <span className="flex h-6 w-4 items-start justify-center rounded-full border border-border p-0.5 transition-colors group-hover:border-text/50">
         <span className="h-1.5 w-1 rounded-full bg-accent animate-bounce" />
       </span>
       <span>{hero.scroll}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { TechLogo } from "@/components/ui/tech-logo";
 import { stackSection } from "@/content/home";
 import { cx } from "@/lib/cx";
 import Link from "next/link";
@@ -69,20 +70,14 @@ function MarqueeRow({
           <li
             key={`${item.name}-${idx}`}
             aria-hidden={idx >= items.length}
-            className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-surface-1/90 px-4 py-3 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-white/25 hover:bg-surface-2"
+            className="flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-surface-1/90 px-4 py-3 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-text/25 hover:bg-surface-2"
           >
             {item.src ? (
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#07080b]/80 p-1.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.src}
-                  alt={item.name}
-                  className="h-full w-full object-contain"
-                  loading="lazy"
-                />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border tech-icon-tile p-1.5">
+                <TechLogo src={item.src} alt="" />
               </span>
             ) : (
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#07080b]/80">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border tech-icon-tile">
                 <span className={cx("h-2.5 w-2.5 rounded-full", item.accent ?? "bg-accent")} />
               </span>
             )}
@@ -124,7 +119,7 @@ export function IconCloud() {
               {stackSection.lede}
             </p>
             <Link
-              href="/services"
+              href="/services/"
               className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-accent-data hover:underline"
             >
               <span>See all capabilities</span>

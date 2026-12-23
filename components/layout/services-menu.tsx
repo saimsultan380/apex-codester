@@ -16,7 +16,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
   return (
     <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <Link
-        href="/services"
+        href="/services/"
         aria-current={onServices ? "page" : undefined}
         aria-expanded={open}
         className={cx("text-sm tracking-wide", active || onServices ? "text-accent" : "text-text/90 hover:text-text")}
@@ -31,7 +31,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
               {services.map((service, index) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/services/${service.slug}/`}
                     className={cx(
                       "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm",
                       index === group ? "bg-surface-2 text-accent" : "text-text hover:bg-surface-2",
@@ -49,7 +49,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
               {current.items.map((item) => (
                 <li key={item.slug}>
                   <Link
-                    href={`/services/${item.slug}`}
+                    href={`/services/${item.slug}/`}
                     className="block rounded-xl px-3 py-2.5 text-sm text-text hover:bg-surface-2 hover:text-accent"
                     onClick={() => setOpen(false)}
                   >

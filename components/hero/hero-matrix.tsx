@@ -11,7 +11,7 @@ const pillars = [
     badge: "99.9% Uptime",
     accent: "bg-accent",
     borderHover: "hover:border-accent hover:shadow-[0_0_20px_rgba(109,94,248,0.2)]",
-    href: "/services/web-development",
+    href: "/services/web-development/",
   },
   {
     num: "02",
@@ -20,7 +20,7 @@ const pillars = [
     badge: "Global Checkout",
     accent: "bg-accent-data",
     borderHover: "hover:border-accent-data hover:shadow-[0_0_20px_rgba(61,224,194,0.18)]",
-    href: "/services/commerce",
+    href: "/services/commerce/",
   },
   {
     num: "03",
@@ -29,7 +29,7 @@ const pillars = [
     badge: "Zero Friction",
     accent: "bg-[#9E90FF]",
     borderHover: "hover:border-[#9E90FF] hover:shadow-[0_0_20px_rgba(158,144,255,0.2)]",
-    href: "/services/automation",
+    href: "/services/automation/",
   },
   {
     num: "04",
@@ -38,7 +38,7 @@ const pillars = [
     badge: "14+ Markets",
     accent: "bg-white",
     borderHover: "hover:border-white/40 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]",
-    href: "/services/growth",
+    href: "/services/growth/",
   },
 ] as const;
 

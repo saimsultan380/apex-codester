@@ -65,28 +65,28 @@ export const statement = {
 export const serviceBlocks = [
   {
     label: "Engineering",
-    href: "/services/web-development",
+    href: "/services/web-development/",
     summary: "Web platforms, SaaS, and mobile products with a structure your team can keep.",
     tags: ["Web", "SaaS", "Mobile"],
     visual: "[SERVICE VISUAL: Engineering]",
   },
   {
     label: "Commerce & CMS",
-    href: "/services/ecommerce-shopify",
+    href: "/services/ecommerce-shopify/",
     summary: "Stores and content systems on WordPress and Shopify, built to be edited without a rescue.",
     tags: ["WordPress", "Shopify"],
     visual: "[SERVICE VISUAL: Commerce]",
   },
   {
     label: "Automation & CRM",
-    href: "/services/business-solutions",
+    href: "/services/business-solutions/",
     summary: "GoHighLevel and custom systems that move a lead from first touch to a clean handoff.",
     tags: ["GoHighLevel", "Custom systems"],
     visual: "[SERVICE VISUAL: Automation]",
   },
   {
     label: "Growth",
-    href: "/services/seo-management",
+    href: "/services/seo-management/",
     summary: "SEO and GEO, paid media, and brand work tied to the product they point at.",
     tags: ["SEO & GEO", "Paid ads", "Brand"],
     visual: "[SERVICE VISUAL: Growth]",
@@ -101,7 +101,7 @@ export const projects = [
   {
     id: "archiloom-studio",
     client: "Archiloom Studio",
-    href: "/work/archiloom-studio",
+    href: "/work/archiloom-studio/",
     url: "https://archiloomstudio.com/",
     industry: "Architecture and design",
     place: "Global",
@@ -112,7 +112,7 @@ export const projects = [
   {
     id: "moosa-constructions",
     client: "Moosa Constructions",
-    href: "/work/moosa-constructions",
+    href: "/work/moosa-constructions/",
     url: "https://moosaconstructions.com/",
     industry: "Construction",
     place: "Pakistan",
@@ -123,7 +123,7 @@ export const projects = [
   {
     id: "alphaline-construction",
     client: "Alphaline Construction",
-    href: "/work/alphaline-construction",
+    href: "/work/alphaline-construction/",
     url: "https://alphalineconstructioncorp.com/",
     industry: "Roofing and general contracting",
     place: "New York",
@@ -134,7 +134,7 @@ export const projects = [
   {
     id: "unique-quran",
     client: "Unique Quran",
-    href: "/work/unique-quran",
+    href: "/work/unique-quran/",
     url: "https://uniquequran.com/",
     industry: "Quran education",
     place: "",
@@ -145,7 +145,7 @@ export const projects = [
   {
     id: "miguel-banuela",
     client: "Miguel Bañuela",
-    href: "/work/miguel-banuela",
+    href: "/work/miguel-banuela/",
     url: "https://miguelbauls.es/Fase2/",
     industry: "Published site",
     place: "",
@@ -156,7 +156,7 @@ export const projects = [
   {
     id: "chauffeur-fleets",
     client: "Chauffeur Fleets",
-    href: "/work/chauffeur-fleets",
+    href: "/work/chauffeur-fleets/",
     url: "https://chauffeurfleets.com/",
     industry: "Chauffeur fleets",
     place: "",
@@ -167,7 +167,7 @@ export const projects = [
   {
     id: "resume-uplift",
     client: "Resume Uplift",
-    href: "/work/resume-uplift",
+    href: "/work/resume-uplift/",
     url: "https://resumesuplift.com/",
     industry: "Resume writing",
     place: "",
@@ -178,7 +178,7 @@ export const projects = [
   {
     id: "pay-flow",
     client: "Pay Flow",
-    href: "/work/pay-flow",
+    href: "/work/pay-flow/",
     url: "https://easypaysol.com/",
     industry: "Payments",
     place: "",
@@ -189,7 +189,7 @@ export const projects = [
   {
     id: "epoxy-floor",
     client: "Epoxy Floor",
-    href: "/work/epoxy-floor",
+    href: "/work/epoxy-floor/",
     url: "https://epoxee.com/",
     industry: "Epoxy flooring",
     place: "El Paso, Texas",
@@ -505,7 +505,7 @@ export const contactSection = {
   submit: "Send the brief",
   sending: "Sending",
   successTitle: "Received.",
-  successBody: "We have your brief. A senior partner will reply from hello@apexcodester.com.",
+  successBody: "We have your brief. A senior partner will reply from info@apexcodester.com.",
   calLabel: "Or book a discovery call",
   calLink: "cal.com/apexcodester/intro",
   calNote: "25-minute architecture & scope call directly with our studio lead.",
@@ -520,7 +520,7 @@ export const footer = {
   legalName: "Apex Codester Studio",
   regNo: "Software & Growth Agency",
   address: "Remote-First · US · UK · EU · GCC",
-  email: "hello@apexcodester.com",
+  email: "info@apexcodester.com",
   whatsapp: "Direct Studio Line",
   rights: "All rights reserved.",
   toTop: "Back to top",

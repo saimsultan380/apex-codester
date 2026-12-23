@@ -24,7 +24,7 @@ export function HeroSpatial() {
       {/* Floating Lightweight Studio Disciplines (No opaque cards - 100% translucent & floating) */}
       <div className="flex flex-col items-end gap-2">
         <Link
-          href="/services"
+          href="/services/"
           className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e1016]/40 px-4 py-2 backdrop-blur-xl transition-all duration-300 hover:border-accent hover:bg-accent/15 hover:scale-[1.02]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -37,7 +37,7 @@ export function HeroSpatial() {
         </Link>
 
         <Link
-          href="/services"
+          href="/services/"
           className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e1016]/40 px-4 py-2 backdrop-blur-xl transition-all duration-300 hover:border-accent-data hover:bg-accent-data/15 hover:scale-[1.02]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-accent-data" />
@@ -50,7 +50,7 @@ export function HeroSpatial() {
         </Link>
 
         <Link
-          href="/services"
+          href="/services/"
           className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e1016]/40 px-4 py-2 backdrop-blur-xl transition-all duration-300 hover:border-[#8E82FF] hover:bg-[#8E82FF]/15 hover:scale-[1.02]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#8E82FF]" />
@@ -63,7 +63,7 @@ export function HeroSpatial() {
         </Link>
 
         <Link
-          href="/services"
+          href="/services/"
           className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e1016]/40 px-4 py-2 backdrop-blur-xl transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:scale-[1.02]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-white/70" />

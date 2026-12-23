@@ -20,12 +20,12 @@ export function Hero() {
             <div className="flex flex-col items-start justify-center">
               {/* Studio Availability Pill Badge */}
               <div data-hero className="mb-4 sm:mb-5">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e1016]/80 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface-1/80 px-3.5 py-1.5 shadow-[inset_0_1px_0_var(--highlight)]">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-data opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-data" />
                   </span>
-                  <span className="text-[0.68rem] font-medium tracking-[0.16em] text-white/90 uppercase sm:text-xs">
+                  <span className="text-[0.68rem] font-medium tracking-[0.16em] text-text uppercase sm:text-xs">
                     {hero.eyebrow}
                   </span>
                 </div>
@@ -39,7 +39,7 @@ export function Hero() {
               {/* Value Proposition Subcopy */}
               <p
                 data-hero
-                className="mt-4 max-w-lg text-sm leading-relaxed text-white/70 sm:mt-5 sm:text-base md:text-lg font-normal"
+                className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:mt-5 sm:text-base md:text-lg font-normal"
               >
                 {hero.sub}
               </p>

@@ -11,7 +11,7 @@ export function SplitLines() {
       <span className="mt-[0.06em] block overflow-hidden pb-[0.14em]">
         <span
           data-line
-          className="block font-serif text-[0.7em] font-normal italic leading-[1] tracking-[-0.01em] bg-gradient-to-r from-[#C4B8FF] via-accent to-accent-data bg-clip-text text-transparent drop-shadow-[0_4px_28px_rgba(109,94,248,0.4)]"
+          className="block font-serif text-[0.7em] font-normal italic leading-[1] tracking-[-0.01em] text-brand-gradient"
         >
           {hero.accent}
         </span>

@@ -87,10 +87,10 @@ export function Industries() {
             return (
               <article
                 key={item.name}
-                className="flex flex-col justify-between rounded-3xl border border-border bg-surface-1/90 p-6 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-white/20 md:p-7"
+                className="flex flex-col justify-between rounded-3xl border border-border bg-surface-1/90 p-6 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-text/20 md:p-7"
               >
                 <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-accent-data">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-text/[0.04] text-accent-data">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 font-display text-xl font-medium tracking-[-0.03em] text-text">
@@ -105,7 +105,7 @@ export function Industries() {
                   {item.deliverables.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[0.7rem] text-muted"
+                      className="rounded-full border border-border bg-text/[0.03] px-2.5 py-1 text-[0.7rem] text-muted"
                     >
                       {tag}
                     </li>

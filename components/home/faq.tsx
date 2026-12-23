@@ -2,7 +2,7 @@ import { faqSection } from "@/content/home";
 
 export function Faq() {
   return (
-    <section className="px-5 py-24 md:px-10" aria-labelledby="faq-title">
+    <section id="faq" className="px-5 py-24 md:px-10" aria-labelledby="faq-title">
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.7fr_1.3fr]">
         <h2 id="faq-title" className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.045em]">
           {faqSection.title}

@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MenuOverlay } from "@/components/layout/menu-overlay";
 import { ServicesMenu } from "@/components/layout/services-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -60,7 +61,7 @@ export function SiteHeader() {
       >
         <div
           className={cx(
-            "mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:px-10",
+            "mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-10",
             "relative",
             condensed ? "h-14 border-b border-border bg-bg/80 shadow-[inset_0_1px_0_var(--highlight)] backdrop-blur-md" : "h-20 border-b border-transparent",
           )}
@@ -71,17 +72,17 @@ export function SiteHeader() {
             aria-label={`${site.name}, home`}
           >
             <BrandLogo className="h-8 w-8 shrink-0 drop-shadow-[0_0_12px_rgba(109,94,248,0.45)] sm:h-9 sm:w-9" />
-            <span>
+            <span className="hidden min-[420px]:inline max-sm:text-xs max-sm:tracking-[0.12em]">
               APEX
               <span className="text-muted"> CODESTER</span>
             </span>
           </Link>
-          <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
+          <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex xl:gap-8">
             {nav.primary.map((item) => {
-              if (item.href === "/services") {
+              if (item.href === "/services/") {
                 return <ServicesMenu key={item.href} active={pathname.startsWith("/services")} />;
               }
-              const active = pathname === item.href;
+              const active = pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "");
               return (
                 <Link
                   key={item.href}
@@ -98,6 +99,7 @@ export function SiteHeader() {
             })}
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <button
               type="button"
               className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-3 text-sm sm:px-4"
@@ -110,7 +112,7 @@ export function SiteHeader() {
               <span className="hidden sm:inline">Menu</span>
               <span className="sr-only sm:hidden">{nav.menuOpen}</span>
             </button>
-            <ButtonLink href={nav.talk.href} variant="header" className="max-sm:px-3">
+            <ButtonLink href={nav.talk.href} variant="header" className="shrink-0 whitespace-nowrap max-sm:px-3 lg:hidden">
               {nav.talk.label}
             </ButtonLink>
           </div>

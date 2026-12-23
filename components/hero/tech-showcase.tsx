@@ -1,7 +1,8 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import { useEffect, useRef, useState } from "react";
+import { getDefaultTheme, readTheme, subscribeToTheme } from "@/lib/theme";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 export interface TechItem {
   name: string;
@@ -163,22 +164,8 @@ export function TechShowcase({
   const [index, setIndex] = useState(0);
   const [nextIndex, setNextIndex] = useState(0);
   const [phase, setPhase] = useState<"hold" | "explode" | "swirl" | "settle">("hold");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, getDefaultTheme);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  // Track dark/light theme for Next.js & Vercel SVGs
-  useEffect(() => {
-    const read = () => {
-      setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-    };
-    read();
-    const observer = new MutationObserver(read);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
-  }, []);
 
   // Track prefers-reduced-motion
   useEffect(() => {

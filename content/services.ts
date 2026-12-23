@@ -1,24 +1,16 @@
 export const servicesPage = {
   eyebrow: "Services",
-  title: "Six practices.",
-  titleAccent: "Clear scope.",
-  lede: "Web engineering, search, conversion copy, Shopify commerce, business systems, and paid acquisition — delivered by senior specialists.",
+  title: "Digital services",
+  titleAccent: "for your next project.",
+  lede: "Explore website design and development, SEO, copywriting, Shopify, business setup and advertising. Explore examples, compare approaches and see what each engagement includes.",
 } as const;
 
 export const services = [
   {
     slug: "web-development",
     label: "Web Development",
-    heroTitle: "Web platforms",
-    heroAccent: "engineered to scale.",
-    summary: "Sites designed, built, and kept so the business can change them.",
-    lede: "A site should load in under a second, convert clearly, and stay simple for your team to update.",
-    body: "We architect custom Next.js, React, and WordPress websites around your business goals — clean codebases, modular components, and zero bloated templates.",
-    outcomes: [
-      { value: "95+", label: "Lighthouse Performance" },
-      { value: "< 1.2s", label: "First Contentful Paint" },
-      { value: "100%", label: "Code & IP Ownership" },
-    ],
+    summary: "Design and build a website your team can update, from the first prototype through migration and ongoing care.",
+    body: "We design and build websites in Next.js, React and WordPress. Bring us a new offer, a difficult migration or a site your team has outgrown.",
     logos: [
       { name: "Next.js", src: "/tech/nextjs-white.svg" },
       { name: "React", src: "/tech/react.svg" },
@@ -48,7 +40,7 @@ export const services = [
       },
       {
         q: "How fast does a typical web build ship?",
-        a: "Focused marketing sites ship in 3–5 weeks; larger custom platforms run 6–10 weeks with weekly staging previews.",
+        a: "Allow 3–5 weeks for a focused marketing site or 6–10 weeks for a larger platform. We confirm the schedule after reviewing content and integrations.",
       },
     ],
     items: [
@@ -62,16 +54,8 @@ export const services = [
   {
     slug: "seo-management",
     label: "SEO Management",
-    heroTitle: "Search visibility",
-    heroAccent: "built on data.",
-    summary: "Search work tied to the pages that should be found.",
-    lede: "Traffic only compounds when technical foundations, search intent, and page conversion work together.",
-    body: "We audit crawl health, fix Core Web Vitals, build keyword-aligned landing pages, and report clear monthly movement.",
-    outcomes: [
-      { value: "Technical", label: "Crawl & Core Vitals" },
-      { value: "Intent-Led", label: "High-Value Keywords" },
-      { value: "Monthly", label: "Transparent Reporting" },
-    ],
+    summary: "Find out why priority pages are hard to discover and turn search data into a plan for qualified enquiries.",
+    body: "We investigate how search engines reach your site, what your customers search for and which pages turn visits into enquiries. You get a prioritized plan and help implementing it.",
     logos: [
       { name: "Google Analytics", src: "/tech/googleanalytics.svg" },
       { name: "Next.js", src: "/tech/nextjs-white.svg" },
@@ -91,7 +75,7 @@ export const services = [
     faqs: [
       {
         q: "How soon do SEO results show up?",
-        a: "Technical fixes and on-page improvements often lift impressions within 4–6 weeks; competitive keyword rankings compound over 3–6 months.",
+        a: "We check technical fixes after deployment and monitor indexing, impressions and qualified visits over time. The pace depends on competition and the state of the site.",
       },
       {
         q: "Do you handle both technical fixes and content?",
@@ -115,16 +99,8 @@ export const services = [
   {
     slug: "content-writing",
     label: "Content Writing",
-    heroTitle: "Sharp words",
-    heroAccent: "that convert visits.",
-    summary: "Words for the site, the product, and the ads.",
-    lede: "Your website, product pages, and ad campaigns should speak with one clear, persuasive voice.",
-    body: "We replace vague filler with specific, outcome-led copy that explains your value in five seconds and drives action.",
-    outcomes: [
-      { value: "Clear", label: "Value Positioning" },
-      { value: "SEO-Ready", label: "Search Structure" },
-      { value: "On-Brand", label: "Consistent Voice" },
-    ],
+    summary: "Turn product knowledge and customer questions into useful pages, articles and campaigns.",
+    body: "We interview your specialists, review customer questions and write copy for websites, product catalogs, articles and ads. Each draft includes the evidence a buyer needs to take the next step.",
     logos: [
       { name: "WordPress", src: "/tech/wordpress.svg" },
       { name: "Shopify", src: "/tech/shopify.svg" },
@@ -165,16 +141,8 @@ export const services = [
   {
     slug: "ecommerce-shopify",
     label: "E-commerce & Shopify",
-    heroTitle: "Storefronts built",
-    heroAccent: "for checkout scale.",
-    summary: "Shopify stores set up, themed, and run.",
-    lede: "Your catalog, theme speed, and checkout flow should turn mobile traffic into repeat customers.",
-    body: "We launch new Shopify stores, customize themes to your brand identity, and manage ongoing merchandising and conversion growth.",
-    outcomes: [
-      { value: "Shopify+", label: "Enterprise Ready" },
-      { value: "Mobile-First", label: "Fast Checkout UX" },
-      { value: "Integrated", label: "Payments & Shipping" },
-    ],
+    summary: "Launch a Shopify store, tailor the theme and keep collections ready for each new campaign.",
+    body: "We build and manage Shopify stores around how customers compare products, choose variants and check out. Our work covers catalog setup, theme development and ongoing merchandising.",
     logos: [
       { name: "Shopify", src: "/tech/shopify.svg" },
       { name: "Stripe", src: "/tech/stripe.svg" },
@@ -194,7 +162,7 @@ export const services = [
     faqs: [
       {
         q: "Can you migrate our products and customers from WooCommerce?",
-        a: "Yes. We migrate products, variants, customer records, and URL redirects cleanly so you don't lose SEO equity.",
+        a: "Yes. We migrate products, variants, customer records, and URL redirects and check priority landing pages after the switch.",
       },
       {
         q: "Do you customize existing Shopify themes or build custom sections?",
@@ -215,16 +183,8 @@ export const services = [
   {
     slug: "business-solutions",
     label: "Business Solutions",
-    heroTitle: "Operations & stack",
-    heroAccent: "set up cleanly.",
-    summary: "Support around the company and the tools it buys.",
-    lede: "Strong digital products need the right legal foundation, cloud stack, and operational tooling underneath them.",
-    body: "We guide company registration steps and source, integrate, and configure the software stack your team actually needs.",
-    outcomes: [
-      { value: "Turnkey", label: "Stack & Tooling" },
-      { value: "Zero Bloat", label: "Right-Sized Vendors" },
-      { value: "Guided", label: "Company Setup Path" },
-    ],
+    summary: "Coordinate company setup and select software that fits the way your team works.",
+    body: "We coordinate registration paperwork with your advisers and help your team choose and connect software. Start with a document checklist or a comparison of tools against your actual workflow.",
     logos: [
       { name: "Supabase", src: "/tech/supabase.svg" },
       { name: "Firebase", src: "/tech/firebase.svg" },
@@ -264,16 +224,8 @@ export const services = [
   {
     slug: "ads-management",
     label: "Ads Management",
-    heroTitle: "Paid acquisition",
-    heroAccent: "tied to revenue.",
-    summary: "Paid campaigns on Google, Meta, social, and email.",
-    lede: "An ad only pays off when the targeting, creative, and landing page are built as one system.",
-    body: "We manage Google Ads, Meta campaigns, paid social, and lifecycle email with clean conversion tracking and weekly optimization.",
-    outcomes: [
-      { value: "Full-Funnel", label: "Ads + Landing Pages" },
-      { value: "Verified", label: "Conversion Tracking" },
-      { value: "Weekly", label: "Bid & Creative Tuning" },
-    ],
+    summary: "Plan and test campaigns on Google and social platforms, then follow up with relevant email.",
+    body: "We manage Google Ads, paid social and email campaigns. We connect each offer to a relevant landing page and compare spend with the enquiries or orders your team receives.",
     logos: [
       { name: "Google Ads", src: "/tech/googleads.svg" },
       { name: "Meta", src: "/tech/meta.svg" },

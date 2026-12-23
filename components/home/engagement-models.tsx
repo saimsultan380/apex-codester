@@ -37,7 +37,7 @@ export function EngagementModels() {
               className={`group flex flex-col justify-between rounded-3xl border p-7 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 md:p-8 ${
                 idx === 1
                   ? "border-accent/40 bg-surface-2/80"
-                  : "border-border bg-surface-1/90 hover:border-white/25"
+                  : "border-border bg-surface-1/90 hover:border-text/25"
               }`}
             >
               <div>
@@ -49,7 +49,7 @@ export function EngagementModels() {
                     className={`rounded-full border px-3 py-1 text-[0.68rem] uppercase tracking-[0.14em] ${
                       idx === 1
                         ? "border-accent/40 bg-accent/15 text-[#b8afff]"
-                        : "border-white/10 bg-white/[0.03] text-muted"
+                        : "border-border bg-text/[0.03] text-muted"
                     }`}
                   >
                     {model.tag}
@@ -78,11 +78,11 @@ export function EngagementModels() {
 
               <div className="mt-8">
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 ${
                     idx === 1
                       ? "bg-white text-black hover:bg-neutral-200"
-                      : "border border-border bg-white/[0.03] text-text hover:border-white/30 hover:bg-white/[0.08]"
+                      : "border border-border bg-text/[0.03] text-text hover:border-text/30 hover:bg-text/[0.08]"
                   }`}
                 >
                   <span>{model.cta}</span>

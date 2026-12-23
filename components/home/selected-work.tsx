@@ -21,7 +21,8 @@ export function SelectedWork() {
   const visible = projects.filter(
     (project) => filter === "All" || project.category === filter,
   );
-  const safeIndex = visible.length > 0 ? activeIndex % visible.length : 0;
+  const slideCount = visible.length;
+  const safeIndex = slideCount > 0 ? activeIndex % slideCount : 0;
   const activeProject = visible[safeIndex];
 
   useEffect(() => {
@@ -44,22 +45,22 @@ export function SelectedWork() {
   }, []);
 
   const nextSlide = useCallback(() => {
-    if (visible.length <= 1) return;
-    setActiveIndex((prev) => (prev + 1) % visible.length);
-  }, [visible.length]);
+    if (slideCount <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % slideCount);
+  }, [slideCount]);
 
   const prevSlide = useCallback(() => {
-    if (visible.length <= 1) return;
-    setActiveIndex((prev) => (prev - 1 + visible.length) % visible.length);
-  }, [visible.length]);
+    if (slideCount <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
+  }, [slideCount]);
 
   useEffect(() => {
-    if (hovered || !inView || reducedMotion || visible.length <= 1) {
+    if (hovered || !inView || reducedMotion || slideCount <= 1) {
       return;
     }
     const timer = window.setInterval(nextSlide, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [hovered, inView, reducedMotion, visible.length, nextSlide]);
+  }, [hovered, inView, reducedMotion, slideCount, nextSlide]);
 
   const handleFilterChange = (nextFilter: WorkFilter) => {
     setFilter(nextFilter);
@@ -104,7 +105,7 @@ export function SelectedWork() {
                     "h-9 rounded-full border px-4 text-xs font-medium transition-colors",
                     filter === item
                       ? "border-accent bg-accent text-white"
-                      : "border-border bg-surface-1 text-muted hover:border-white/25 hover:text-text",
+                      : "border-border bg-surface-1 text-muted hover:border-text/25 hover:text-text",
                   )}
                 >
                   {item}
@@ -119,7 +120,7 @@ export function SelectedWork() {
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous project"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-white/30 hover:text-text"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -127,7 +128,7 @@ export function SelectedWork() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next project"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-white/30 hover:text-text"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -231,7 +232,7 @@ export function SelectedWork() {
                         href={activeProject.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-white/[0.03] px-5 py-2.5 text-xs font-medium text-text transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-text/[0.03] px-5 py-2.5 text-xs font-medium text-text transition-colors hover:border-text/25 hover:bg-text/[0.08]"
                       >
                         <span>Visit live site</span>
                         <ExternalLink className="h-3.5 w-3.5 text-muted" />

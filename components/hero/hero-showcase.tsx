@@ -187,14 +187,14 @@ export function HeroShowcase() {
 
               <div className="mt-5 flex items-center justify-between pt-1">
                 <Link
-                  href="/work"
+                  href="/work/"
                   className="inline-flex items-center gap-1.5 text-xs text-white/80 transition-colors hover:text-white"
                 >
                   <span>Explore all case studies</span>
                   <span>→</span>
                 </Link>
                 <Link
-                  href="/work/project-01"
+                  href="/work/project-01/"
                   className="rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black transition-all hover:bg-neutral-200"
                 >
                   View Case Study
@@ -210,7 +210,7 @@ export function HeroShowcase() {
             {serviceBlocks.map((block, i) => (
               <Link
                 key={block.label}
-                href="/services"
+                href="/services/"
                 className="group flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.05]"
               >
                 <div>
@@ -232,7 +232,7 @@ export function HeroShowcase() {
 
             <div className="pt-2 text-center">
               <Link
-                href="/services"
+                href="/services/"
                 className="text-xs text-accent-data hover:underline"
               >
                 View full capability matrix →

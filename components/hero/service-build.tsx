@@ -131,7 +131,7 @@ export function ServiceBuild() {
               {service.tags.map((tag, tagIndex) => (
                 <li key={tag}>
                   <Link
-                    href="/services"
+                    href="/services/"
                     className="sb-in inline-block rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.7rem] tracking-wide text-white/80 transition-all duration-200 hover:border-accent hover:bg-accent/15 hover:text-white"
                     style={{ animationDelay: `${0.8 + tagIndex * 0.1}s` }}
                   >
@@ -142,7 +142,7 @@ export function ServiceBuild() {
             </ul>
 
             <Link
-              href="/services"
+              href="/services/"
               className="text-[0.72rem] tracking-wider text-accent-data hover:underline"
             >
               Explore service →

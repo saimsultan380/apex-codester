@@ -1,334 +1,219 @@
+import { WordPressDevelopment, wordpressDesign } from "@/components/services/wordpress-development";
+import { CustomWebsiteDesign, customDesign } from "@/components/services/custom-website-design";
+import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
+import { canonicalUrl } from "@/lib/site-url";
+import { webGuides } from "@/components/services/web-guides";
+import { searchGuides } from "@/components/services/search-guides";
+import { writingGuides } from "@/components/services/writing-guides";
+import { commerceGuides } from "@/components/services/commerce-guides";
+import { businessGuides } from "@/components/services/business-guides";
+import { adsGuides } from "@/components/services/ads-guides";
 import { ServiceHeroGraphic } from "@/components/services/service-hero-graphic";
 import { ButtonLink } from "@/components/ui/button-link";
-import {
-  allServiceSlugs,
-  getServiceGroup,
-  getServiceItem,
-  services,
-} from "@/content/services";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { TechLogo } from "@/components/ui/tech-logo";
+import { briefs } from "@/content/service-briefs";
+import { allServiceSlugs, getServiceGroup, getServiceItem, services } from "@/content/services";
+import { site } from "@/content/site";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+const guides = {
+  ...webGuides,
+  ...searchGuides,
+  ...writingGuides,
+  ...commerceGuides,
+  ...businessGuides,
+  ...adsGuides,
+};
+
+const dedicatedPages = {
+  [customDesign.slug]: { details: customDesign, Component: CustomWebsiteDesign },
+  [wordpressDesign.slug]: { details: wordpressDesign, Component: WordPressDevelopment },
+};
+
+function getDedicatedPage(slug: string) {
+  if (slug === customDesign.slug || slug === wordpressDesign.slug) return dedicatedPages[slug];
+}
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return allServiceSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const group = getServiceGroup(slug);
-  if (group) return { title: group.label, description: group.summary };
+function resolvePage(slug: string) {
   const child = getServiceItem(slug);
-  if (!child) return {};
-  return { title: child.item.label, description: child.item.summary };
+  const group = child?.group ?? getServiceGroup(slug);
+  if (!group) notFound();
+  const brief = child ? briefs[child.item.slug] : undefined;
+  const name = child?.item.label ?? group.label;
+  const description = brief?.introduction ?? group.body;
+  const guideSlug = child?.item.slug ?? group.slug;
+  const guide = guideSlug === customDesign.slug || guideSlug === wordpressDesign.slug ? undefined : guides[guideSlug];
+  return { group, brief, guide, name, description, url: canonicalUrl(`/services/${slug}/`) };
 }
 
-export default async function ServicePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const group = getServiceGroup(slug);
+  const dedicated = getDedicatedPage(slug)?.details;
+  if (dedicated) {
+    const metadata = pageMetadata(`/services/${slug}/`, dedicated.title, dedicated.description, dedicated.image);
+    return {
+      ...metadata,
+      title: { absolute: dedicated.title },
+      openGraph: { ...metadata.openGraph, title: dedicated.title },
+    };
+  }
+  const { group, name, description } = resolvePage(slug);
+  return pageMetadata(`/services/${slug}/`, name, description, `/services/${group.slug}.webp`);
+}
 
-  if (group) {
-    const related = services.filter((s) => s.slug !== group.slug).slice(0, 3);
+const heading = "font-display text-[clamp(2rem,3.6vw,3.6rem)] leading-[1.06] tracking-[-0.04em]";
+const section = "scroll-mt-20 border-t border-border py-14 md:py-20";
+const eyebrow = "text-xs font-medium uppercase tracking-[0.16em] text-accent-data";
 
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const { group, brief, guide, name, description, url } = resolvePage(slug);
+  const dedicated = getDedicatedPage(slug);
+  const others = brief
+    ? group.items.filter((item) => item.slug !== slug)
+    : services.filter((entry) => entry.slug !== slug);
+  const questions = brief
+    ? [
+        { q: "What will we receive?", a: brief.handover },
+        { q: brief.question, a: brief.answer },
+        { q: "How does the project run?", a: <ol className="list-decimal space-y-2 pl-5">{brief.steps.map((step) => <li key={step}>{step}</li>)}</ol> },
+      ]
+    : group.faqs;
+  const breadcrumbs = [
+    { name: "Services", path: "/services/" },
+    ...(brief ? [{ name: group.label, path: `/services/${group.slug}/` }] : []),
+    { name, path: `/services/${slug}/` },
+  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Service", name, description: dedicated?.details.description ?? description, url, serviceType: name,
+        provider: { "@type": "Organization", name: site.name, url: canonicalUrl("/") } },
+      breadcrumbSchema(breadcrumbs),
+    ],
+  };
+
+  const breadcrumbNav = (
+    <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap gap-2 text-sm text-muted">
+      {breadcrumbs.slice(0, -1).map((crumb) => (
+        <span key={crumb.path}>
+          <Link href={crumb.path} className="hover:text-accent">{crumb.name}</Link>
+          <span aria-hidden className="ml-2">/</span>
+        </span>
+      ))}
+      <span aria-current="page" className="text-accent-data">{name}</span>
+    </nav>
+  );
+  const structuredData = (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} />
+  );
+
+  if (dedicated) {
     return (
-      <div className="pt-28 pb-24 md:pt-36">
-        {/* Service Hero with Bespoke Graphic */}
-        <section className="px-5 pb-16 md:px-10">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-            <div>
-              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-muted">
-                <Link href="/services" className="hover:text-text">
-                  Services
-                </Link>
-                <span aria-hidden>/</span>
-                <span className="text-accent-data">{group.label}</span>
-              </nav>
-
-              <h1 className="font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.95] tracking-[-0.045em] text-text">
-                {group.heroTitle}{" "}
-                <span className="font-serif font-normal italic text-brand-gradient">
-                  {group.heroAccent}
-                </span>
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-                {group.body}
-              </p>
-
-              {/* Tech Stack Badges */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {group.logos.map((logo) => (
-                  <div
-                    key={logo.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface-1 px-3 py-1.5 text-xs text-text/85"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      className="h-4 w-4 object-contain"
-                    />
-                    <span>{logo.name}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/contact" variant="white">
-                  Start a project
-                </ButtonLink>
-                <ButtonLink href="#capabilities" variant="glass">
-                  See capabilities
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div>
-              <ServiceHeroGraphic slug={group.slug} />
-            </div>
-          </div>
-        </section>
-
-        {/* Key Outcomes Strip */}
-        <section className="border-y border-border bg-surface-1/40 px-5 py-10 md:px-10">
-          <div className="mx-auto grid max-w-[1440px] gap-6 sm:grid-cols-3">
-            {group.outcomes.map((outcome) => (
-              <div key={outcome.label} className="border-l border-border pl-5">
-                <p className="font-display text-3xl font-semibold tracking-[-0.04em] text-text md:text-4xl">
-                  {outcome.value}
-                </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-muted">
-                  {outcome.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Capabilities / Sub-Services Grid */}
-        <section id="capabilities" className="px-5 py-20 md:px-10">
-          <div className="mx-auto max-w-[1440px]">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent-data">
-              Capabilities
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.98] tracking-[-0.04em] text-text">
-              Inside{" "}
-              <span className="font-serif font-normal italic text-brand-gradient">
-                {group.label}.
-              </span>
-            </h2>
-
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((item, idx) => (
-                <Link
-                  key={item.slug}
-                  href={`/services/${item.slug}`}
-                  className="group flex flex-col justify-between rounded-3xl border border-border bg-surface-1/90 p-6 shadow-[inset_0_1px_0_var(--highlight)] transition-all duration-200 hover:-translate-y-1 hover:border-white/25"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-muted">
-                        0{idx + 1}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-white/30 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                    </div>
-                    <h3 className="mt-4 font-display text-xl font-medium tracking-[-0.03em] text-text group-hover:text-white">
-                      {item.label}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {item.summary}
-                    </p>
-                  </div>
-                  <p className="mt-6 text-xs font-medium uppercase tracking-[0.14em] text-accent-data">
-                    View scope →
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Deliverables & Ideal Fit */}
-        <section className="border-t border-border px-5 py-20 md:px-10">
-          <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-2">
-            <div className="rounded-3xl border border-border bg-surface-1/90 p-7 md:p-9">
-              <p className="text-xs uppercase tracking-[0.18em] text-accent-data">
-                What You Receive
-              </p>
-              <h2 className="mt-3 font-display text-2xl tracking-[-0.03em] text-text md:text-3xl">
-                Concrete deliverables.
-              </h2>
-              <ul className="mt-6 space-y-3.5">
-                {group.deliverables.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-sm text-text/90">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-data" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-3xl border border-border bg-surface-1/90 p-7 md:p-9">
-              <p className="text-xs uppercase tracking-[0.18em] text-accent">
-                Ideal Fit
-              </p>
-              <h2 className="mt-3 font-display text-2xl tracking-[-0.03em] text-text md:text-3xl">
-                Built for teams ready to move.
-              </h2>
-              <ul className="mt-6 space-y-3.5">
-                {group.idealFor.map((fit) => (
-                  <li key={fit} className="flex items-start gap-3 text-sm text-muted">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{fit}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Service FAQs */}
-        <section className="border-t border-border px-5 py-20 md:px-10">
-          <div className="mx-auto max-w-[1440px]">
-            <p className="text-xs uppercase tracking-[0.18em] text-muted">FAQ</p>
-            <h2 className="mt-3 font-display text-3xl tracking-[-0.04em] text-text">
-              Common questions on {group.label}.
-            </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {group.faqs.map((faq) => (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl border border-border bg-surface-1/80 p-6"
-                >
-                  <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-text">
-                    {faq.q}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Related Practices */}
-        <section className="border-t border-border px-5 pt-16 md:px-10">
-          <div className="mx-auto max-w-[1440px]">
-            <p className="text-xs uppercase tracking-[0.18em] text-muted">
-              Other Practices
-            </p>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {related.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/services/${rel.slug}`}
-                  className="group flex items-center justify-between rounded-2xl border border-border bg-surface-1 p-5 transition-colors hover:border-white/25"
-                >
-                  <div>
-                    <p className="font-display text-lg text-text group-hover:text-accent-data">
-                      {rel.label}
-                    </p>
-                    <p className="mt-1 text-xs text-muted">{rel.summary}</p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted group-hover:text-text" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
+      <>
+        {structuredData}
+        <dedicated.Component breadcrumbs={breadcrumbNav} />
+      </>
     );
   }
 
-  const child = getServiceItem(slug);
-  if (!child) notFound();
-
-  const { group: parent, item } = child;
-  const siblings = parent.items.filter((entry) => entry.slug !== item.slug);
-
   return (
-    <div className="pt-28 pb-24 md:pt-36">
-      <section className="px-5 pb-16 md:px-10">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-          <div>
-            <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-muted">
-              <Link href="/services" className="hover:text-text">
-                Services
-              </Link>
-              <span aria-hidden>/</span>
-              <Link href={`/services/${parent.slug}`} className="hover:text-text">
-                {parent.label}
-              </Link>
-              <span aria-hidden>/</span>
-              <span className="text-accent-data">{item.label}</span>
-            </nav>
+    <article className="mx-auto max-w-[1360px] px-5 pt-28 pb-10 md:px-10 md:pt-36">
+      {structuredData}
+      <header className="grid items-center gap-10 pb-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-24">
+        <div className="min-w-0">
+          {breadcrumbNav}
+          <h1 className="font-display text-[clamp(2.1rem,5vw,4.8rem)] leading-[1.02] tracking-[-0.05em] text-balance [overflow-wrap:anywhere]">
+            {name}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{description}</p>
+          {!brief && (
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {group.logos.map((logo) => (
+                <li key={logo.name} className="inline-flex items-center gap-2 text-sm">
+                  <TechLogo src={logo.src} alt="" size={18} />{logo.name}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/contact/" variant="contrast">Discuss your project</ButtonLink>
+            <ButtonLink href="#scope" variant="glass">{brief ? "See what’s involved" : "Explore services"}</ButtonLink>
+          </div>
+        </div>
+        <ServiceHeroGraphic slug={group.slug} />
+      </header>
 
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.96] tracking-[-0.045em] text-text">
-              {item.label}
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-              {item.summary} {parent.body}
-            </p>
+      <div id={brief ? "scope" : undefined} className="scroll-mt-20">
+        {guide}
+      </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/contact" variant="white">
-                {`Request scope for ${item.label}`}
-              </ButtonLink>
-              <ButtonLink href={`/services/${parent.slug}`} variant="glass">
-                {`Back to ${parent.label}`}
-              </ButtonLink>
+      {!brief && (
+        <section id="scope" className={section}>
+          <p className={eyebrow}>{name}</p>
+          <h2 className={`mt-3 ${heading}`}>Choose a service</h2>
+          <div className="mt-9 divide-y divide-border border-y border-border">
+            {group.items.map((item) => (
+              <Link key={item.slug} href={`/services/${item.slug}/`}
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 py-7 md:grid-cols-[2fr_3fr_auto]">
+                <h3 className="font-display text-2xl tracking-tight group-hover:text-accent">{item.label}</h3>
+                <p className="col-start-1 leading-relaxed text-muted md:col-start-2">{briefs[item.slug].introduction}</p>
+                <ArrowUpRight className="col-start-2 row-start-1 text-accent transition-transform group-hover:translate-x-1 md:col-start-3" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!brief && (
+        <section className="grid gap-10 rounded-3xl bg-surface-2 p-7 md:grid-cols-2 md:p-12">
+          {[{ title: "What we deliver", items: group.deliverables }, { title: "Who we work with", items: group.idealFor }].map((list) => (
+            <div key={list.title}>
+              <h2 className="font-display text-2xl tracking-tight">{list.title}</h2>
+              <ul className="mt-6 space-y-4">
+                {list.items.map((line) => (
+                  <li key={line} className="flex gap-3"><Check className="mt-1 size-5 shrink-0 text-accent-data" />{line}</li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
+        </section>
+      )}
 
-          <div>
-            <ServiceHeroGraphic slug={parent.slug} />
-          </div>
+      <section className="grid gap-8 py-16 md:grid-cols-[2fr_3fr] md:py-24">
+        <h2 className={heading}>Before we start</h2>
+        <div className="divide-y divide-border border-y border-border">
+          {questions.map(({ q, a }, index) => (
+            <details key={q} open={index === 0} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-medium">
+                {q}<Plus className="size-5 shrink-0 transition-transform group-open:rotate-45" />
+              </summary>
+              <div className="mt-4 max-w-2xl leading-relaxed text-muted">{a}</div>
+            </details>
+          ))}
         </div>
       </section>
 
-      <section className="border-t border-border px-5 py-16 md:px-10">
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-surface-1/90 p-7">
-            <p className="text-xs uppercase tracking-[0.18em] text-accent-data">
-              Included in Delivery
-            </p>
-            <ul className="mt-5 space-y-3">
-              {parent.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-3 text-sm text-text/90">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-data" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-3xl border border-border bg-surface-1/90 p-7">
-            <p className="text-xs uppercase tracking-[0.18em] text-muted">
-              More in {parent.label}
-            </p>
-            <ul className="mt-5 divide-y divide-border">
-              {siblings.map((sib) => (
-                <li key={sib.slug}>
-                  <Link
-                    href={`/services/${sib.slug}`}
-                    className="flex items-center justify-between py-3 text-sm text-text/85 transition-colors hover:text-accent-data"
-                  >
-                    <span>{sib.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <nav aria-label="Related services" className={section}>
+        <h2 className={heading}>{brief ? `More in ${group.label}` : "Other services"}</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          {others.map((entry) => (
+            <Link key={entry.slug} href={`/services/${entry.slug}/`}
+              className="inline-flex items-center gap-3 rounded-full border border-border bg-surface-1 px-5 py-3 text-sm hover:border-accent">
+              {entry.label}<ArrowUpRight className="size-4 shrink-0" />
+            </Link>
+          ))}
         </div>
-      </section>
-    </div>
+      </nav>
+    </article>
   );
 }

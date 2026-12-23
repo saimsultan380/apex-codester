@@ -32,7 +32,7 @@ export function Legacy() {
             {legacy.stats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-surface-1/90 p-5 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-white/25 hover:bg-surface-1"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-surface-1/90 p-5 shadow-[inset_0_1px_0_var(--highlight)] transition-colors duration-200 hover:border-text/25 hover:bg-surface-1"
               >
                 <span
                   aria-hidden
@@ -86,7 +86,7 @@ export function Legacy() {
                       {item.when}
                     </span>
                   </p>
-                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[0.65rem] uppercase tracking-[0.14em] text-muted">
+                  <span className="rounded-full border border-border bg-text/[0.03] px-2.5 py-0.5 text-[0.65rem] uppercase tracking-[0.14em] text-muted">
                     {item.status}
                   </span>
                 </div>

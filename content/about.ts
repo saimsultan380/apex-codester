@@ -46,6 +46,6 @@ export const processPage = {
 
 export const contactPage = {
   eyebrow: "Contact",
-  title: "Let's build something people remember.",
-  lede: "Send the brief, or book a time once the calendar link is real. We reply in writing.",
+  title: "Let’s talk about your next project.",
+  lede: "Tell Apex Codester what you want to launch, improve, or grow. Send a brief for your website, Shopify store, software, or marketing project.",
 } as const;

@@ -1,16 +1,16 @@
+import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ButtonLink } from "@/components/ui/button-link";
 import { aboutPage } from "@/content/about";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: aboutPage.lede,
-};
+export const metadata = pageMetadata("/about/", "About the Web Development & Growth Studio", aboutPage.lede);
 
 export default function AboutPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: serializeSchema(breadcrumbSchema([{ name: "About", path: "/about/" }])),
+      }} />
       <PageIntro eyebrow={aboutPage.eyebrow} title={aboutPage.title} lede={aboutPage.lede} />
       <div className="px-5 pb-24 md:px-10">
         <div className="mx-auto max-w-[1440px]">
@@ -53,7 +53,7 @@ export default function AboutPage() {
             </div>
           </section>
           <div className="mt-12">
-            <ButtonLink href="/contact">Start a brief</ButtonLink>
+            <ButtonLink href="/contact/">Start a brief</ButtonLink>
           </div>
         </div>
       </div>

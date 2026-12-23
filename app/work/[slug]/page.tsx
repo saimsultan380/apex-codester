@@ -1,3 +1,4 @@
+import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ButtonLink } from "@/components/ui/button-link";
 import { getCase, getNextCase, cases } from "@/content/cases";
@@ -7,7 +8,7 @@ import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return cases.map((item) => ({
-    slug: item.href.replace("/work/", ""),
+    slug: item.href.split("/")[2],
   }));
 }
 
@@ -18,11 +19,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getCase(slug);
-  if (!item) return {};
-  return {
-    title: item.client,
-    description: item.summary,
-  };
+  if (!item) notFound();
+  return pageMetadata(item.href, `${item.client} Project`, item.summary, item.image || undefined);
 }
 
 export default async function CasePage({
@@ -38,11 +36,17 @@ export default async function CasePage({
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: serializeSchema(breadcrumbSchema([
+          { name: "Work", path: "/work/" },
+          { name: item.client, path: item.href },
+        ])),
+      }} />
       <PageIntro
         eyebrow={item.category}
         title={item.client}
         lede={item.summary}
-        crumb={{ label: "Work", href: "/work" }}
+        crumb={{ label: "Work", href: "/work/" }}
       />
       <div className="px-5 pb-24 md:px-10">
         <div className="mx-auto max-w-[1440px]">
@@ -76,7 +80,7 @@ export default async function CasePage({
             >
               Visit site
             </a>
-            <ButtonLink href="/contact" variant="secondary">
+            <ButtonLink href="/contact/" variant="secondary">
               Start a brief
             </ButtonLink>
           </div>
