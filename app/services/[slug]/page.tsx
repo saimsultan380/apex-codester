@@ -141,7 +141,25 @@ export default async function ServicePage({ params }: Props) {
         <div className="min-w-0">
           {breadcrumbNav}
           <h1 className="font-display text-[clamp(2.1rem,5vw,4.8rem)] leading-[1.02] tracking-[-0.05em] text-balance [overflow-wrap:anywhere]">
-            {name}
+            {(() => {
+              const parts = name.trim().split(/\s+/);
+              if (parts.length < 2) {
+                return (
+                  <span className="font-serif font-normal italic text-brand-gradient">
+                    {name}
+                  </span>
+                );
+              }
+              const last = parts.pop();
+              return (
+                <>
+                  {parts.join(" ")}{" "}
+                  <span className="font-serif font-normal italic text-brand-gradient">
+                    {last}
+                  </span>
+                </>
+              );
+            })()}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{description}</p>
           {!brief && (
@@ -168,7 +186,12 @@ export default async function ServicePage({ params }: Props) {
       {!brief && (
         <section id="scope" className={section}>
           <p className={eyebrow}>{name}</p>
-          <h2 className={`mt-3 ${heading}`}>Choose a service</h2>
+          <h2 className={`mt-3 ${heading}`}>
+            Choose a{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              service.
+            </span>
+          </h2>
           <div className="mt-9 divide-y divide-border border-y border-border">
             {group.items.map((item) => (
               <Link key={item.slug} href={`/services/${item.slug}/`}
@@ -198,7 +221,15 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <section className="grid gap-8 py-16 md:grid-cols-[2fr_3fr] md:py-24">
-        <h2 className={heading}>Before we start</h2>
+        <div>
+          <p className={eyebrow}>Questions</p>
+          <h2 className={`mt-3 ${heading}`}>
+            Before we{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              start.
+            </span>
+          </h2>
+        </div>
         <div className="divide-y divide-border border-y border-border">
           {questions.map(({ q, a }, index) => (
             <details key={q} open={index === 0} className="group py-5">

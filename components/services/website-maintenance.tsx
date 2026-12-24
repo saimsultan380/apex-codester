@@ -37,7 +37,8 @@ const faqs = [
   ["How much does website maintenance cost?", "Pricing depends on the platform, update risk, key workflows, and support hours. Share your current URL and what you need covered so we can recommend a scope."],
 ] as const;
 
-const heading = "text-balance font-display text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.08] tracking-[-0.045em]";
+const eyebrow = "text-xs font-medium uppercase tracking-[0.18em] text-accent-data";
+const heading = "text-balance font-display text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.08] tracking-[-0.045em] text-text";
 
 export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) {
   return (
@@ -45,7 +46,12 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
       <header className="grid items-center gap-10 pb-14 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:pb-20">
         <div className="min-w-0">
           {breadcrumbs}
-          <h1 className="text-balance font-display text-[clamp(2.2rem,4.6vw,4.5rem)] leading-[1.04] tracking-[-0.05em]">{maintenance.headline}</h1>
+          <h1 className="text-balance font-display text-[clamp(2.2rem,4.6vw,4.5rem)] leading-[1.04] tracking-[-0.05em] text-text">
+            Website Maintenance Services for a{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              Reliable Live Site.
+            </span>
+          </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Keep your live site running through software updates and everyday changes. We agree on what to maintain, test the journeys your customers rely on, and document how to recover if something goes wrong.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact/" variant="contrast">Request a maintenance quote</ButtonLink>
@@ -69,7 +75,13 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
       </section>
 
       <section id="scope" className="scroll-mt-24 py-14 md:py-20">
-        <h2 className={heading}>What website maintenance can cover</h2>
+        <p className={eyebrow}>Coverage</p>
+        <h2 className={`mt-3 ${heading}`}>
+          What website maintenance{" "}
+          <span className="font-serif font-normal italic text-brand-gradient">
+            can cover.
+          </span>
+        </h2>
         <div className="mt-8 grid gap-x-10 border-t border-border md:grid-cols-2">
           {coverage.map(([label, detail]) => (
             <div key={label} className="border-b border-border py-6">
@@ -82,7 +94,13 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
 
       <section className="grid gap-8 rounded-3xl bg-surface-2 p-6 md:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
         <div>
-          <h2 className={heading}>See what changed and what passed</h2>
+          <p className={eyebrow}>Transparent Logs</p>
+          <h2 className={`mt-3 ${heading}`}>
+            See what changed and{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              what passed.
+            </span>
+          </h2>
           <p className="mt-4 max-w-md leading-relaxed text-muted">A care report records the outcome of each check. If a change stays on staging, you’ll know why and what needs to happen next.</p>
         </div>
         <div className="rounded-2xl border border-border bg-surface-1 px-5 py-4">
@@ -99,7 +117,15 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
       </section>
 
       <section className="grid gap-8 py-14 md:grid-cols-[1fr_1.35fr] md:py-20">
-        <h2 className={heading}>Why choose Apex Codester?</h2>
+        <div>
+          <p className={eyebrow}>The Apex Standard</p>
+          <h2 className={`mt-3 ${heading}`}>
+            Why choose{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              Apex Codester?
+            </span>
+          </h2>
+        </div>
         <ul className="space-y-5 leading-relaxed">
           <li className="flex gap-3"><Check aria-hidden className="mt-1 size-5 shrink-0 text-accent-data" /><p><strong>Set a clear starting point.</strong> We review hosting, access, backups, and known issues before recommending a care plan.</p></li>
           <li className="flex gap-3"><Check aria-hidden className="mt-1 size-5 shrink-0 text-accent-data" /><p><strong>Test the actions that matter.</strong> Agree on the forms, bookings, orders, or publishing tasks we’ll check after changes.</p></li>
@@ -108,7 +134,15 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
       </section>
 
       <section className="grid gap-8 border-t border-border py-14 md:grid-cols-[1fr_1.4fr] md:py-20">
-        <h2 className={heading}>Website maintenance FAQs</h2>
+        <div>
+          <p className={eyebrow}>Questions</p>
+          <h2 className={`mt-3 ${heading}`}>
+            Website maintenance{" "}
+            <span className="font-serif font-normal italic text-brand-gradient">
+              FAQs.
+            </span>
+          </h2>
+        </div>
         <div className="divide-y divide-border border-y border-border">
           {faqs.map(([question, answer]) => (
             <details key={question} className="group py-5">
@@ -122,7 +156,12 @@ export function WebsiteMaintenance({ breadcrumbs }: { breadcrumbs: ReactNode }) 
       </section>
 
       <section className="rounded-3xl bg-surface-2 p-6 md:p-10">
-        <h2 className={heading}>Tell us what your site needs to keep running</h2>
+        <h2 className={heading}>
+          Tell us what your site needs to{" "}
+          <span className="font-serif font-normal italic text-brand-gradient">
+            keep running.
+          </span>
+        </h2>
         <p className="mt-4 max-w-xl leading-relaxed text-muted">Send your website URL, platform, and the tasks or issues you want covered. We’ll arrange access separately after agreeing on the scope.</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ButtonLink href="/contact/" variant="contrast">Discuss website care</ButtonLink>

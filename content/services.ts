@@ -1,8 +1,8 @@
 export const servicesPage = {
   eyebrow: "Services",
-  title: "Digital services",
-  titleAccent: "for your next project.",
-  lede: "Explore website design and development, SEO, copywriting, Shopify, business setup and advertising. Explore examples, compare approaches and see what each engagement includes.",
+  title: "What do you need",
+  titleAccent: "to move forward?",
+  lede: "Build a website or Shopify store, improve search visibility, or reach new customers through content and ads. Explore six service areas and choose where to start.",
 } as const;
 
 export const services = [

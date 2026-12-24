@@ -93,7 +93,7 @@ export const serviceBlocks = [
   },
 ] as const;
 
-export const workFilters = ["All", "Web", "Software", "App", "Growth"] as const;
+export const workFilters = ["All", "Web", "Software"] as const;
 
 export type WorkFilter = (typeof workFilters)[number];
 
@@ -110,17 +110,6 @@ export const projects = [
     image: "/work/archiloom-studio.jpg",
   },
   {
-    id: "moosa-constructions",
-    client: "Moosa Constructions",
-    href: "/work/moosa-constructions/",
-    url: "https://moosaconstructions.com/",
-    industry: "Construction",
-    place: "Pakistan",
-    category: "Web",
-    summary: "Site for a construction company and contractor in Pakistan.",
-    image: "/work/moosa-constructions.jpg",
-  },
-  {
     id: "alphaline-construction",
     client: "Alphaline Construction",
     href: "/work/alphaline-construction/",
@@ -130,39 +119,6 @@ export const projects = [
     category: "Web",
     summary: "Site for a New York roofing, waterproofing, and general contractor.",
     image: "/work/alphaline-construction.jpg",
-  },
-  {
-    id: "unique-quran",
-    client: "Unique Quran",
-    href: "/work/unique-quran/",
-    url: "https://uniquequran.com/",
-    industry: "Quran education",
-    place: "",
-    category: "Web",
-    summary: "Site for online Quran, Tajweed, Tafseer, Qirat, and Arabic courses.",
-    image: "",
-  },
-  {
-    id: "miguel-banuela",
-    client: "Miguel Bañuela",
-    href: "/work/miguel-banuela/",
-    url: "https://miguelbauls.es/Fase2/",
-    industry: "Published site",
-    place: "",
-    category: "Web",
-    summary: "The live site published for Miguel Bañuela.",
-    image: "",
-  },
-  {
-    id: "chauffeur-fleets",
-    client: "Chauffeur Fleets",
-    href: "/work/chauffeur-fleets/",
-    url: "https://chauffeurfleets.com/",
-    industry: "Chauffeur fleets",
-    place: "",
-    category: "Web",
-    summary: "Site for a chauffeur fleet service.",
-    image: "",
   },
   {
     id: "resume-uplift",
@@ -185,17 +141,6 @@ export const projects = [
     category: "Software",
     summary: "Payment processing site for merchant accounts.",
     image: "/work/pay-flow.jpg",
-  },
-  {
-    id: "epoxy-floor",
-    client: "Epoxy Floor",
-    href: "/work/epoxy-floor/",
-    url: "https://epoxee.com/",
-    industry: "Epoxy flooring",
-    place: "El Paso, Texas",
-    category: "Web",
-    summary: "Site for garage and commercial epoxy flooring in El Paso.",
-    image: "",
   },
 ] as const;
 
@@ -432,7 +377,7 @@ export const faqSection = {
   items: [
     {
       q: "How do you price a project?",
-      a: "Every engagement is scoped in writing. Focused marketing sites and Shopify builds start from $3,500; custom SaaS platforms and multi-system integrations range from $8,000 to $25,000+ depending on scope.",
+      a: "Every engagement is scoped in writing. Focused fixes, audits, and landing pages start from $100–$1,500; full business websites and Shopify builds range from $1,500–$5,000; and custom SaaS or multi-system platforms are scoped at $5,000+.",
     },
     {
       q: "How long does a build take?",
@@ -484,9 +429,11 @@ export const contactInterests = [
 ] as const;
 
 export const budgetOptions = [
-  "$3,500 – $8,000",
-  "$8,000 – $20,000",
-  "$20,000+",
+  "$100 – $500",
+  "$500 – $1,500",
+  "$1,500 – $3,000",
+  "$3,000 – $5,000",
+  "$5,000+",
   "Not sure yet",
 ] as const;
 

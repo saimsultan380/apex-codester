@@ -94,7 +94,7 @@ export function Process() {
                   </div>
                   <h3 className="mt-4 font-display text-3xl tracking-[-0.04em]">{step.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{step.sentence}</p>
-                  <p className="mt-4 text-sm text-text">{processPage.yourPart[index]}</p>
+                  <p className="mt-4 text-sm text-text">{processPage.stages[step.name].review}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {step.deliverables.map((item) => (
                       <li key={item} className="rounded-full border border-border px-3 py-1 text-xs text-muted">

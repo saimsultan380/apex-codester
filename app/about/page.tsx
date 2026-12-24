@@ -1,62 +1,69 @@
-import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
-import { PageIntro } from "@/components/layout/page-intro";
+import { OverviewHero } from "@/components/layout/overview-hero";
 import { ButtonLink } from "@/components/ui/button-link";
 import { aboutPage } from "@/content/about";
+import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
-export const metadata = pageMetadata("/about/", "About the Web Development & Growth Studio", aboutPage.lede);
+const heroImage = "/about-hero.webp";
+export const metadata = pageMetadata("/about/", "About the Web Development & Growth Studio", aboutPage.lede, heroImage);
+
+const checkpoints = [
+  ["Before we build", "Share your goals, current site, and constraints. We agree on scope, responsibilities, and the decisions that need your approval."],
+  ["During the project", "Review layouts, content, or a staging build at the agreed checkpoints. Your team gets time to try the journeys customers will use."],
+  ["At handover", "We walk through the delivered work and the agreed documentation and access. We can scope ongoing maintenance or growth work separately."],
+] as const;
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="mx-auto max-w-[1440px] px-5 pb-16 md:px-10 md:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: serializeSchema(breadcrumbSchema([{ name: "About", path: "/about/" }])),
       }} />
-      <PageIntro eyebrow={aboutPage.eyebrow} title={aboutPage.title} lede={aboutPage.lede} />
-      <div className="px-5 pb-24 md:px-10">
-        <div className="mx-auto max-w-[1440px]">
-          <p className="max-w-3xl font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.15] tracking-[-0.04em]">
-            {aboutPage.story}
-          </p>
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {aboutPage.principles.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-border bg-surface-1 p-6">
-                <h2 className="font-display text-2xl tracking-[-0.04em]">{item.title}</h2>
-                <p className="mt-4 text-muted">{item.body}</p>
-              </article>
-            ))}
-          </div>
-          <section className="mt-20">
-            <h2 className="font-display text-4xl tracking-[-0.04em]">{aboutPage.peopleTitle}</h2>
-            <p className="mt-3 text-muted">{aboutPage.peopleNote}</p>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {aboutPage.people.map((person) => (
-                <article key={person.name} className="rounded-3xl border border-dashed border-border p-6">
-                  <h3 className="font-display text-2xl tracking-[-0.03em]">{person.name}</h3>
-                  <p className="mt-2 text-sm text-accent">{person.role}</p>
-                  <p className="mt-4 text-muted">{person.bio}</p>
-                </article>
-              ))}
+      <OverviewHero eyebrow={aboutPage.eyebrow} title={aboutPage.title} accent={aboutPage.accent} description={aboutPage.lede} image={heroImage}>
+        <ButtonLink href="/work/" variant="contrast">See our work</ButtonLink>
+        <ButtonLink href="/process/" variant="glass">How we work</ButtonLink>
+      </OverviewHero>
+
+      <section className="grid gap-6 border-y border-border py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:py-20">
+        <h2 className="font-display text-3xl tracking-[-0.045em] md:text-5xl">How the studio grew</h2>
+        <p className="max-w-3xl text-lg leading-relaxed text-muted md:text-xl">{aboutPage.story}</p>
+      </section>
+
+      <section className="py-14 md:py-20">
+        <h2 className="font-display text-3xl tracking-[-0.04em] md:text-4xl">What guides our work</h2>
+        <div className="mt-7 grid gap-5 md:grid-cols-3">
+          {aboutPage.principles.map((item) => (
+            <div key={item.title} className="rounded-3xl border border-border bg-surface-1 p-6 md:p-8">
+              <h3 className="font-display text-xl tracking-tight">{item.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
             </div>
-          </section>
-          <section className="mt-20 grid gap-8 border-t border-border pt-10 sm:grid-cols-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">City</p>
-              <p className="mt-2 text-2xl">{aboutPage.city}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Team</p>
-              <p className="mt-2 text-2xl">{aboutPage.team}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Time zone</p>
-              <p className="mt-2 text-2xl">{aboutPage.timezone}</p>
-            </div>
-          </section>
-          <div className="mt-12">
-            <ButtonLink href="/contact/">Start a brief</ButtonLink>
-          </div>
+          ))}
         </div>
-      </div>
-    </>
+      </section>
+
+      <section className="grid gap-8 rounded-3xl border border-border bg-surface-2 p-6 md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <h2 className="max-w-sm font-display text-3xl tracking-[-0.04em] md:text-4xl">What it’s like to work with us</h2>
+          <Link href="/process/" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">See the full process <ArrowUpRight aria-hidden className="size-4" /></Link>
+        </div>
+        <ol className="divide-y divide-border border-y border-border">
+          {checkpoints.map(([title, detail]) => (
+            <li key={title} className="py-4">
+              <h3 className="font-display text-xl tracking-tight">{title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-14 flex flex-wrap items-center justify-between gap-5 border-t border-border pt-9">
+        <div>
+          <h2 className="font-display text-3xl tracking-[-0.04em]">Tell us what you’re working on</h2>
+          <p className="mt-2 text-muted">Share what you want to change and what’s getting in the way.</p>
+        </div>
+        <ButtonLink href="/contact/" variant="contrast">Send a project brief</ButtonLink>
+      </section>
+    </div>
   );
 }

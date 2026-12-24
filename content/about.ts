@@ -1,47 +1,57 @@
 export const aboutPage = {
-  eyebrow: "About",
-  title: "A studio that stays after the launch.",
-  lede: "Apex Codester designs, builds, and scales software for clients who expect the work to last. The founding year is [YEAR]. Names and headcount are listed only when they are confirmed.",
+  eyebrow: "About Apex Codester",
+  title: "A studio built",
+  accent: "around the work.",
+  lede: "We design websites, build software and Shopify stores, and help businesses reach customers through search, content, and advertising.",
   story:
-    "The studio started as a build practice and grew into the work around the build: the system, the store, the follow-up, and the way people find it. Since [YEAR] the standard has been the same. Write the edges. Build what was agreed. Leave it in a state another team can own.",
+    "Apex Codester started as a development practice. As projects grew, the work expanded to the decisions around the build: how people find the site, what they need from it, and how the client team will run it after launch.",
   principles: [
     {
-      title: "Scope before spectacle",
-      body: "The interesting version is the one that can be finished, explained, and kept.",
+      title: "Agree on what success looks like",
+      body: "We identify the customer tasks and business goals the project needs to support. The proposal spells out what we’ll deliver and who needs to approve it.",
     },
     {
-      title: "Ownership is part of the job",
-      body: "Code, content models, and access move to the client when the phase is paid.",
+      title: "Make it easy to take ownership",
+      body: "We plan who will edit the site and maintain it. At handover, we review the agreed files, documentation, and account access with your team.",
     },
     {
-      title: "Growth has to fit the product",
-      body: "A channel is only as strong as the page and the offer it lands on.",
+      title: "Connect the site to acquisition",
+      body: "We look at how people arrive from search, ads, or referrals. Each important page should answer the question that brought them there and give them a clear next step.",
     },
   ],
-  peopleTitle: "People",
-  peopleNote: "Portraits and names are not published until we have them.",
-  people: [
-    { name: "[PERSON 1]", role: "[ROLE 1]", bio: "[BIO 1]" },
-    { name: "[PERSON 2]", role: "[ROLE 2]", bio: "[BIO 2]" },
-  ],
-  studioTitle: "Studio",
-  city: "[CITY]",
-  team: "[TEAM SIZE]",
-  timezone: "[TIME ZONE]",
 } as const;
 
 export const processPage = {
-  eyebrow: "Process",
-  title: "Six steps. Nothing implied.",
-  lede: "Every engagement moves through the same line. The proposal names which steps are in this round, and what you need to bring to each one.",
-  yourPart: [
-    "You bring the decision maker and access to the current system.",
-    "You choose what is in this round, and what waits.",
-    "You review the flows before build starts.",
-    "You join the reviews. We do not disappear until the end.",
-    "You are on the release. The first week is part of the work.",
-    "You tell us what the market did. We plan the next change from that.",
-  ],
+  eyebrow: "Our process",
+  title: "From first brief",
+  accent: "to launch and beyond.",
+  lede: "See how Apex Codester plans, designs, builds, and launches digital projects. Know what your team reviews, what we deliver, and how we hand over the work.",
+  stages: {
+    Discover: {
+      description: "We review your current site or product, who uses it, and where people get stuck. For an existing site, we look at key pages, tools, and available data.",
+      review: "Share your priorities, constraints, and examples of what’s working today.",
+    },
+    Strategy: {
+      description: "We turn the brief into a written scope with milestones, responsibilities, and criteria for success. We flag content and integration dependencies early.",
+      review: "Approve what ships first, what can wait, and who signs off on each milestone.",
+    },
+    Design: {
+      description: "We map key journeys and prototype the layouts or workflows in scope. We review how the design holds up on mobile and with real content.",
+      review: "Try the prototype, confirm the content direction, and agree on changes before build.",
+    },
+    Build: {
+      description: "We implement the agreed work on staging and test the main flows, such as forms, checkout, publishing, or third-party integrations.",
+      review: "Try representative tasks on staging and tell us where the result misses the brief.",
+    },
+    Launch: {
+      description: "We agree on a release window and check the live site against the launch list. For migrations, that can include redirects, crawl settings, and analytics.",
+      review: "Confirm the release and who can authorize a rollback if the critical checks fail.",
+    },
+    Grow: {
+      description: "We hand over the agreed files, documentation, and access. If ongoing support is in scope, we review live data and prioritize the next changes.",
+      review: "Confirm who owns day-to-day changes and which improvements should come next.",
+    },
+  },
 } as const;
 
 export const contactPage = {

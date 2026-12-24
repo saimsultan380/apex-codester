@@ -15,24 +15,28 @@ import { useForm } from "react-hook-form";
 
 export function ContactCta() {
   return (
-    <section id={contactSection.id} className="relative overflow-hidden px-5 py-28 md:px-10">
+    <section id={contactSection.id} className="relative overflow-hidden px-5 py-20 md:px-10 md:py-28">
       <div className="glow pointer-events-none" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <h2 className="font-display text-[clamp(2.8rem,5.6vw,5.2rem)] leading-[0.95] tracking-[-0.045em] text-text">
+      <div className="relative mx-auto grid max-w-[1440px] gap-10 md:gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="min-w-0">
+          <h2 className="font-display text-[clamp(2.2rem,5.2vw,5.2rem)] leading-[0.98] tracking-[-0.045em] text-text">
             Let&apos;s build something{" "}
             <span className="font-serif font-normal italic text-brand-gradient">
               people remember.
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-lg text-muted">{contactSection.body}</p>
-          <div className="mt-10 rounded-3xl border border-border bg-surface-1 p-6">
+          <p className="mt-5 max-w-md text-base text-muted sm:mt-6 sm:text-lg">{contactSection.body}</p>
+          <div className="mt-8 rounded-3xl border border-border bg-surface-1 p-5 sm:mt-10 sm:p-6">
             <p className="text-xs uppercase tracking-[0.18em] text-muted">{contactSection.calLabel}</p>
-            <p className="mt-4 font-display text-2xl tracking-[0.08em] text-accent">{contactSection.calLink}</p>
+            <p className="mt-3 font-display text-lg tracking-[0.04em] text-accent [overflow-wrap:anywhere] sm:mt-4 sm:text-2xl sm:tracking-[0.08em]">
+              {contactSection.calLink}
+            </p>
             <p className="mt-3 text-sm text-muted">{contactSection.calNote}</p>
           </div>
         </div>
-        <ContactForm />
+        <div className="min-w-0">
+          <ContactForm />
+        </div>
       </div>
     </section>
   );

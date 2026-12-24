@@ -2,8 +2,9 @@ import { projects } from "@/content/home";
 
 export const workPage = {
   eyebrow: "Work",
-  title: "Selected work.",
-  lede: "Live sites shipped for studios, builders, schools, and product teams. Open a project to visit the site.",
+  title: "Selected work",
+  accent: "you can explore.",
+  lede: "Explore four projects in architecture, construction, résumé writing, and payments. Each gallery shows the site’s pages and details.",
 } as const;
 
 export const cases = projects;

@@ -1,272 +1,175 @@
 "use client";
 
-import { projects, workFilters, type WorkFilter } from "@/content/home";
+import { ButtonLink } from "@/components/ui/button-link";
+import { projects } from "@/content/home";
+import { projectGalleries } from "@/content/project-galleries";
 import { cx } from "@/lib/cx";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 5500;
+const controlClass = "grid size-10 shrink-0 place-items-center rounded-full border border-border bg-surface-1 text-text transition-colors enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-40";
 
 export function SelectedWork() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [filter, setFilter] = useState<WorkFilter>("All");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
+  const track = useRef<HTMLUListElement>(null);
+  const autoplayDirection = useRef(1);
+  const [perPage, setPerPage] = useState(1);
+  const [activeCard, setActiveCard] = useState(0);
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  const visible = projects.filter(
-    (project) => filter === "All" || project.category === filter,
-  );
-  const slideCount = visible.length;
-  const safeIndex = slideCount > 0 ? activeIndex % slideCount : 0;
-  const activeProject = visible[safeIndex];
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const pageCount = Math.max(1, projects.length - perPage + 1);
+  const currentPage = Math.min(activeCard, pageCount - 1);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReducedMotion(mq.matches);
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setPerPage(desktop.matches ? 2 : 1);
+      setReducedMotion(motion.matches);
+    };
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    desktop.addEventListener("change", sync);
+    motion.addEventListener("change", sync);
+
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    if (track.current) observer.observe(track.current);
+
+    return () => {
+      desktop.removeEventListener("change", sync);
+      motion.removeEventListener("change", sync);
+      observer.disconnect();
+    };
   }, []);
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const nextSlide = useCallback(() => {
-    if (slideCount <= 1) return;
-    setActiveIndex((prev) => (prev + 1) % slideCount);
-  }, [slideCount]);
-
-  const prevSlide = useCallback(() => {
-    if (slideCount <= 1) return;
-    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
-  }, [slideCount]);
-
-  useEffect(() => {
-    if (hovered || !inView || reducedMotion || slideCount <= 1) {
-      return;
+  const goToPage = useCallback((page: number) => {
+    const element = track.current;
+    const card = element?.children.item(page);
+    if (element && card instanceof HTMLElement) {
+      element.scrollTo({ left: card.offsetLeft, behavior: reducedMotion ? "instant" : "smooth" });
     }
-    const timer = window.setInterval(nextSlide, AUTOPLAY_MS);
-    return () => window.clearInterval(timer);
-  }, [hovered, inView, reducedMotion, slideCount, nextSlide]);
+  }, [reducedMotion]);
 
-  const handleFilterChange = (nextFilter: WorkFilter) => {
-    setFilter(nextFilter);
-    setActiveIndex(0);
-  };
+  useEffect(() => {
+    if (!playing || !inView || hovered || focused || reducedMotion || pageCount < 2) return;
+    const timer = window.setTimeout(() => {
+      if (currentPage === 0) autoplayDirection.current = 1;
+      if (currentPage === pageCount - 1) autoplayDirection.current = -1;
+      goToPage(currentPage + autoplayDirection.current);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, inView, hovered, focused, reducedMotion, pageCount, currentPage, goToPage]);
+
+  function syncActiveCard() {
+    const element = track.current;
+    const first = element?.children.item(0);
+    const second = element?.children.item(1);
+    if (element && first instanceof HTMLElement && second instanceof HTMLElement) {
+      const step = second.offsetLeft - first.offsetLeft;
+      if (step > 0) setActiveCard(Math.round(element.scrollLeft / step));
+    }
+  }
 
   return (
-    <section
-      ref={sectionRef}
-      id="work"
-      className="px-5 py-24 md:px-10 md:py-28"
-      aria-labelledby="work-title"
-    >
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-20 px-5 py-24 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1440px]">
-        {/* Header + Filter Chips + Prev/Next */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-accent-data">
-              Selected Work
-            </p>
-            <h2
-              id="work-title"
-              className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[0.96] tracking-[-0.045em] text-text"
-            >
-              Built for{" "}
-              <span className="font-serif font-normal italic text-brand-gradient">
-                production.
-              </span>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent-data">Selected work</p>
+            <h2 id="work-title" className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[1.03] tracking-[-0.045em]">
+              A closer look at{" "}
+              <span className="font-serif font-normal italic text-brand-gradient">our projects.</span>
             </h2>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Category Filter Chips */}
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects">
-              {workFilters.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={filter === item}
-                  onClick={() => handleFilterChange(item)}
-                  className={cx(
-                    "h-9 rounded-full border px-4 text-xs font-medium transition-colors",
-                    filter === item
-                      ? "border-accent bg-accent text-white"
-                      : "border-border bg-surface-1 text-muted hover:border-text/25 hover:text-text",
-                  )}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-
-            {/* Clean Prev / Next Controls */}
-            {visible.length > 1 ? (
-              <div className="flex items-center gap-2 border-l border-border pl-3">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  aria-label="Previous project"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  aria-label="Next project"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-muted transition-colors hover:border-text/30 hover:text-text"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            ) : null}
-          </div>
+          <ButtonLink href="/work/" variant="secondary">Explore the portfolio</ButtonLink>
         </div>
 
-        {/* Clean Editorial Project Showcase */}
-        {visible.length === 0 || !activeProject ? (
-          <div className="mt-12 rounded-3xl border border-border bg-surface-1 p-12 text-center text-muted">
-            No projects in this category yet.
-          </div>
-        ) : (
-          <div
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="mt-10"
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected projects"
+          className="mt-8"
+          onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+          onPointerLeave={() => setHovered(false)}
+        >
+          <ul
+            ref={track}
+            id="work-carousel"
+            onScroll={syncActiveCard}
+            onFocusCapture={() => setFocused(true)}
+            onBlurCapture={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
+            className="relative flex snap-x snap-mandatory gap-[var(--work-gap)] overflow-x-auto py-1 [--work-gap:1.25rem] [scrollbar-width:none] lg:[--work-gap:1.75rem]"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-1 shadow-[inset_0_1px_0_var(--highlight)]">
-              <AnimatePresence mode="wait">
-                <motion.article
-                  key={activeProject.id}
-                  data-cursor="view"
-                  initial={reducedMotion ? false : { opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, x: -18 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid min-h-[440px] md:grid-cols-[1.3fr_0.7fr] lg:min-h-[540px]"
-                >
-                  {/* Visual Preview */}
-                  <div className="relative min-h-[260px] overflow-hidden border-b border-border bg-[#07080b] md:border-r md:border-b-0">
-                    {activeProject.image ? (
+            {projects.map((project) => {
+              const cover = projectGalleries[project.id]?.[0];
+              return (
+                <li key={project.id}
+                  className="min-w-0 shrink-0 basis-full snap-start md:basis-[calc((100%-var(--work-gap))/2)]">
+                  <Link href={project.href}
+                    className="group flex h-full flex-col rounded-3xl border border-border bg-surface-1 p-3 shadow-[inset_0_1px_0_var(--highlight)] transition-colors hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-4">
+                    {(cover || project.image) && (
                       <Image
-                        src={activeProject.image}
-                        alt={`${activeProject.client} website`}
-                        fill
-                        sizes="(min-width: 768px) 60vw, 100vw"
-                        className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                        src={cover?.src || project.image}
+                        alt=""
+                        width={cover?.width ?? 1400}
+                        height={cover?.height ?? 1050}
+                        sizes="(min-width: 1440px) 645px, (min-width: 768px) 46vw, 92vw"
+                        className="block h-auto w-full"
                       />
-                    ) : (
-                      <div className="relative flex h-full flex-col justify-between p-8 md:p-12">
-                        <span className="font-mono text-xs text-white/40">
-                          {activeProject.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                        </span>
-                        <p className="font-display text-[clamp(2.2rem,4.5vw,4.2rem)] leading-[0.95] tracking-[-0.045em] text-white/90">
-                          {activeProject.client}
-                        </p>
-                        <span className="text-xs uppercase tracking-[0.16em] text-muted">
-                          {activeProject.industry}
-                        </span>
-                      </div>
                     )}
-                  </div>
-
-                  {/* Project Details */}
-                  <div className="flex flex-col justify-between p-6 md:p-10 lg:p-12">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="text-xs uppercase tracking-[0.18em] text-accent-data">
-                        {activeProject.category}
-                      </span>
-                      <span className="font-mono text-xs text-muted">
-                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
-                        {String(visible.length).padStart(2, "0")}
+                    <div className="flex flex-1 items-center justify-between gap-4 px-2 pt-5 pb-3 sm:px-3 sm:pt-6">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-accent-data">{project.industry}</p>
+                        <h3 className="mt-1.5 font-display text-[clamp(1.45rem,2.7vw,2.45rem)] leading-[1.08] tracking-[-0.04em]">{project.client}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
+                      </div>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-text transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:size-12">
+                        <ArrowUpRight aria-hidden className="size-5" />
                       </span>
                     </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-                    <div className="my-8">
-                      <h3 className="font-display text-[clamp(2rem,3.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-text">
-                        {activeProject.client}
-                      </h3>
-                      <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
-                        {activeProject.summary}
-                      </p>
-
-                      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-5 text-xs">
-                        <div>
-                          <dt className="uppercase tracking-[0.14em] text-muted">Industry</dt>
-                          <dd className="mt-1 text-sm font-medium text-text">
-                            {activeProject.industry}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="uppercase tracking-[0.14em] text-muted">Region</dt>
-                          <dd className="mt-1 text-sm font-medium text-text">
-                            {activeProject.place || "Global"}
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Link
-                        href={activeProject.href}
-                        className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-transform duration-200 hover:scale-[1.02]"
-                      >
-                        <span>View Case Study</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
-                      <a
-                        href={activeProject.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-text/[0.03] px-5 py-2.5 text-xs font-medium text-text transition-colors hover:border-text/25 hover:bg-text/[0.08]"
-                      >
-                        <span>Visit live site</span>
-                        <ExternalLink className="h-3.5 w-3.5 text-muted" />
-                      </a>
-                    </div>
-                  </div>
-                </motion.article>
-              </AnimatePresence>
-            </div>
-
-            {/* Minimal Pagination Dots (No cards, no moving border lines) */}
-            {visible.length > 1 ? (
-              <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label="Project slides">
-                {visible.map((project, idx) => {
-                  const isActive = idx === safeIndex;
-                  return (
-                    <button
-                      key={project.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Show ${project.client}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={cx(
-                        "h-1.5 rounded-full transition-all duration-300",
-                        isActive ? "w-7 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50",
-                      )}
-                    />
-                  );
-                })}
+          {pageCount > 1 && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex gap-2" role="group" aria-label="Choose a project slide">
+                {Array.from({ length: pageCount }, (_, page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    aria-label={`Go to slide ${page + 1}`}
+                    aria-current={currentPage === page ? "true" : undefined}
+                    aria-controls="work-carousel"
+                    onClick={() => goToPage(page)}
+                    className="grid h-10 min-w-8 place-items-center rounded-full px-1.5"
+                  >
+                    <span className={cx("h-1.5 rounded-full transition-all motion-reduce:transition-none", currentPage === page ? "w-6 bg-accent" : "w-2 bg-text/25")} />
+                  </button>
+                ))}
               </div>
-            ) : null}
-          </div>
-        )}
+              <div className="flex items-center gap-2">
+                {!reducedMotion && (
+                  <button type="button" aria-label={playing ? "Pause autoplay" : "Play slideshow"} onClick={() => setPlaying(!playing)} className={controlClass}>
+                    {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+                  </button>
+                )}
+                <button type="button" aria-label="Previous project slide" aria-controls="work-carousel" disabled={currentPage === 0} onClick={() => goToPage(currentPage - 1)} className={controlClass}>
+                  <ArrowLeft aria-hidden className="size-4" />
+                </button>
+                <button type="button" aria-label="Next project slide" aria-controls="work-carousel" disabled={currentPage === pageCount - 1} onClick={() => goToPage(currentPage + 1)} className={controlClass}>
+                  <ArrowRight aria-hidden className="size-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

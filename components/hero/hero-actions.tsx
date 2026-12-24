@@ -8,11 +8,19 @@ export function HeroActions() {
   return (
     <div className="mt-5 flex flex-col gap-3.5 sm:mt-6">
       {/* Action Buttons */}
-      <div className="flex flex-wrap items-center gap-3.5">
-        <ButtonLink href={hero.primaryCta.href} variant="contrast">
+      <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-nowrap sm:items-center sm:gap-3.5">
+        <ButtonLink
+          href={hero.primaryCta.href}
+          variant="contrast"
+          className="h-11 w-full justify-center !px-3.5 text-[0.8rem] whitespace-nowrap sm:h-12 sm:w-auto sm:!px-6 sm:text-[0.95rem]"
+        >
           {hero.primaryCta.label}
         </ButtonLink>
-        <ButtonLink href="/#work" variant="glass">
+        <ButtonLink
+          href="/#work"
+          variant="glass"
+          className="h-11 w-full justify-center !px-3.5 text-[0.8rem] whitespace-nowrap sm:h-12 sm:w-auto sm:!px-6 sm:text-[0.95rem]"
+        >
           {hero.secondaryCta.label}
         </ButtonLink>
       </div>

@@ -261,7 +261,7 @@ export function SiteFooter() {
             <p>
               {footer.legalName} · {footer.rights}
             </p>
-            <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-4 sm:flex">
               <ScrollTop />
             </div>
           </div>

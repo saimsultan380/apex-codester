@@ -13,7 +13,8 @@ export interface TechItem {
 export const TECH_STACK: TechItem[] = [
   { name: "WordPress", src: "/tech/wordpress.svg" },
   { name: "Shopify", src: "/tech/shopify.svg" },
-  { name: "Custom Development", src: "/tech/custom.svg" },
+  { name: "Stripe", src: "/tech/stripe.svg" },
+  { name: "Custom Development", src: "/tech/custom.svg", lightSrc: "/tech/custom-light.svg" },
   { name: "Next.js", src: "/tech/nextjs-white.svg", lightSrc: "/tech/nextjs.svg" },
   { name: "React", src: "/tech/react.svg" },
   { name: "HTML5", src: "/tech/html5.svg" },
@@ -40,6 +41,7 @@ interface SamplePoint {
 interface Particle {
   x: number;
   y: number;
+  color: string;
   vx: number;
   vy: number;
   sx: number;
@@ -58,17 +60,23 @@ interface Particle {
   size: number;
   angle: number;
   spin: number;
-  radius: number;
 }
 
 const HOLD_MS = 1500;
 const EXPLODE_MS = 650;
 const SWIRL_MS = 1350;
-const SETTLE_MS = 380;
+const SETTLE_MS = 420;
+const HANDOFF_MS = 200;
 const TOTAL_CYCLE_MS = HOLD_MS + EXPLODE_MS + SWIRL_MS + SETTLE_MS;
 
-function easeOutCubic(t: number) {
-  return 1 - (1 - t) ** 3;
+function smoothstep(value: number) {
+  const t = Math.max(0, Math.min(value, 1));
+  return t * t * (3 - 2 * t);
+}
+
+function logoSizeFor(img: HTMLImageElement, edge: number) {
+  const scale = edge / Math.max(img.naturalWidth, img.naturalHeight);
+  return { width: img.naturalWidth * scale, height: img.naturalHeight * scale };
 }
 
 function easeInOutCubic(t: number) {
@@ -79,7 +87,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
+    img.onload = () => img.decode().then(() => resolve(img), reject);
     img.onerror = reject;
     img.src = src;
   });
@@ -97,11 +105,7 @@ function sampleLogoPoints(
   const ctx = off.getContext("2d", { willReadFrequently: true });
   if (!ctx) return [];
 
-  const nw = img.naturalWidth || logoSize;
-  const nh = img.naturalHeight || logoSize;
-  const scale = Math.min(logoSize / nw, logoSize / nh);
-  const drawW = nw * scale;
-  const drawH = nh * scale;
+  const { width: drawW, height: drawH } = logoSizeFor(img, logoSize);
   const dx = (sampleBox - drawW) / 2;
   const dy = (sampleBox - drawH) / 2;
 
@@ -152,6 +156,11 @@ function sampleLogoPoints(
   return out;
 }
 
+type LogoFrame = {
+  image: HTMLImageElement;
+  points: SamplePoint[];
+};
+
 export function TechShowcase({
   items = TECH_STACK,
   className,
@@ -161,300 +170,250 @@ export function TechShowcase({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fallbackRef = useRef<HTMLDivElement>(null);
+  const currentIndex = useRef(0);
   const [index, setIndex] = useState(0);
-  const [nextIndex, setNextIndex] = useState(0);
-  const [phase, setPhase] = useState<"hold" | "explode" | "swirl" | "settle">("hold");
-  const theme = useSyncExternalStore(subscribeToTheme, readTheme, getDefaultTheme);
+  const [compact, setCompact] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, getDefaultTheme);
 
-  // Track prefers-reduced-motion
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReducedMotion(mq.matches);
+    const width = window.matchMedia("(max-width: 767px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setCompact(width.matches);
+      setReducedMotion(motion.matches);
+    };
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    width.addEventListener("change", sync);
+    motion.addEventListener("change", sync);
+    return () => {
+      width.removeEventListener("change", sync);
+      motion.removeEventListener("change", sync);
+    };
   }, []);
 
-  // Reduced motion fallback: swap sharp logos cleanly without particles
   useEffect(() => {
-    if (!reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setIndex((curr) => (curr + 1) % items.length);
-    }, 2000);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, items.length]);
-
-  // Full 60fps HTML5 Canvas Particle Morph Loop
-  useEffect(() => {
-    if (reducedMotion) return;
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const fallbackElement = fallbackRef.current;
+    if (reducedMotion || items.length < 2 || !canvas || !container || !fallbackElement) return;
+    const fallback = fallbackElement;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const ctx = context;
 
     let cancelled = false;
     let rafId = 0;
     let inView = true;
-    let tabVisible = !document.hidden;
+    let width = 0;
+    let height = 0;
+    let needsPaint = true;
+    let phase: "hold" | "explode" | "swirl" | "settle" = "hold";
+    let elapsed = 0;
+    let lastTime = 0;
+    let activeIdx = Math.min(currentIndex.current, items.length - 1);
+    let nextIdx = (activeIdx + 1) % items.length;
+    let nextFrame: LogoFrame | null = null;
+    const count = compact ? 900 : 1800;
+    const logoEdge = compact ? 160 : 220;
+    const cache = new Map<number, Promise<LogoFrame | null>>();
 
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 1100 : 2500;
-    const logoSize = isMobile ? 160 : 220;
-    const sampleBox = isMobile ? 200 : 260;
-
-    let width = canvas.clientWidth || 540;
-    let height = canvas.clientHeight || 540;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function getFrame(idx: number) {
+      const cached = cache.get(idx);
+      if (cached) return cached;
+      const item = items[idx];
+      const src = theme === "light" && item.lightSrc ? item.lightSrc : item.src;
+      const promise = loadImage(src)
+        .then((image) => {
+          if (cancelled) return null;
+          const points = sampleLogoPoints(image, logoEdge + 40, logoEdge, count);
+          return points.length ? { image, points } : null;
+        })
+        .catch(() => null);
+      cache.set(idx, promise);
+      return promise;
+    }
 
     const resize = () => {
-      width = canvas.clientWidth || 540;
-      height = canvas.clientHeight || 540;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      needsPaint = true;
     };
     resize();
-
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-      },
-      { threshold: 0.01 },
-    );
-    io.observe(container);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+    });
+    observer.observe(container);
 
-    const onVis = () => {
-      tabVisible = !document.hidden;
-    };
-    document.addEventListener("visibilitychange", onVis);
-
-    const resolvedSrcs = items.map((it) =>
-      theme === "light" && it.lightSrc ? it.lightSrc : it.src,
-    );
-
-    const pointCache: (SamplePoint[] | null)[] = new Array(items.length).fill(null);
-
-    const ensureSampled = async (idx: number) => {
-      if (pointCache[idx]) return pointCache[idx]!;
-      try {
-        const img = await loadImage(resolvedSrcs[idx]);
-        if (cancelled) return [];
-        const pts = sampleLogoPoints(img, sampleBox, logoSize, particleCount);
-        pointCache[idx] = pts;
-        return pts;
-      } catch {
-        return [];
-      }
-    };
-
-    const particles: Particle[] = Array.from({ length: particleCount }, () => ({
-      x: 0,
-      y: 0,
-      vx: 0,
-      vy: 0,
-      sx: 0,
-      sy: 0,
-      tx: 0,
-      ty: 0,
-      sr: 255,
-      sg: 255,
-      sb: 255,
-      tr: 255,
-      tg: 255,
-      tb: 255,
-      r: 255,
-      g: 255,
-      b: 255,
-      size: isMobile ? 1.8 : 1.75,
-      angle: Math.random() * Math.PI * 2,
+    const particles: Particle[] = Array.from({ length: count }, () => ({
+      x: 0, y: 0, vx: 0, vy: 0, sx: 0, sy: 0, tx: 0, ty: 0,
+      sr: 255, sg: 255, sb: 255, tr: 255, tg: 255, tb: 255,
+      r: 255, g: 255, b: 255, color: "white",
+      size: compact ? 1.8 : 1.75,
+      angle: 0,
       spin: (Math.random() > 0.5 ? 1 : -1) * (1.2 + Math.random() * 2.2),
-      radius: 40 + Math.random() * (isMobile ? 85 : 130),
     }));
 
-    let currentIdx = 0;
-    let upcomingIdx = 1 % items.length;
-    let cycleStart = performance.now();
-    let lastTime = cycleStart;
-    let explodedPrepared = false;
-    let swirlPrepared = false;
-
-    const assignSourceFromPoints = (pts: SamplePoint[]) => {
-      if (pts.length === 0) return;
-      for (let i = 0; i < particleCount; i += 1) {
+    function prepareExplosion(points: SamplePoint[]) {
+      for (let i = 0; i < count; i += 1) {
         const p = particles[i];
-        const s = pts[i];
-        p.x = s.x;
-        p.y = s.y;
-        p.sx = s.x;
-        p.sy = s.y;
-        p.r = s.r;
-        p.g = s.g;
-        p.b = s.b;
-        p.sr = s.r;
-        p.sg = s.g;
-        p.sb = s.b;
-      }
-    };
-
-    const prepareExplosion = (pts: SamplePoint[]) => {
-      if (pts.length > 0) assignSourceFromPoints(pts);
-      for (let i = 0; i < particleCount; i += 1) {
-        const p = particles[i];
-        const dist = Math.hypot(p.x, p.y) || 1;
-        const speed = (isMobile ? 90 : 120) + Math.random() * (isMobile ? 105 : 155);
+        const point = points[i];
+        p.x = point.x;
+        p.y = point.y;
+        p.r = point.r;
+        p.g = point.g;
+        p.b = point.b;
+        p.color = `rgb(${point.r},${point.g},${point.b})`;
+        const distance = Math.hypot(p.x, p.y) || 1;
+        const speed = (compact ? 90 : 120) + Math.random() * (compact ? 105 : 155);
         const tangent = (Math.random() - 0.5) * 1.4;
-        const nx = p.x / dist;
-        const ny = p.y / dist;
-        p.vx = (nx - ny * tangent) * speed;
-        p.vy = (ny + nx * tangent) * speed;
+        p.vx = ((p.x - p.y * tangent) / distance) * speed;
+        p.vy = ((p.y + p.x * tangent) / distance) * speed;
         p.angle = Math.atan2(p.y, p.x);
       }
-    };
+    }
 
-    const prepareSwirlTarget = (targetPts: SamplePoint[]) => {
-      if (targetPts.length === 0) return;
-      for (let i = 0; i < particleCount; i += 1) {
+    function prepareSwirl(points: SamplePoint[]) {
+      for (let i = 0; i < count; i += 1) {
         const p = particles[i];
-        const t = targetPts[i];
+        const target = points[i];
         p.sx = p.x;
         p.sy = p.y;
         p.sr = p.r;
         p.sg = p.g;
         p.sb = p.b;
-        p.tx = t.x;
-        p.ty = t.y;
-        p.tr = t.r;
-        p.tg = t.g;
-        p.tb = t.b;
+        p.tx = target.x;
+        p.ty = target.y;
+        p.tr = target.r;
+        p.tg = target.g;
+        p.tb = target.b;
       }
-    };
+    }
 
-    const start = async () => {
-      const firstPts = await ensureSampled(0);
-      if (cancelled) return;
-      assignSourceFromPoints(firstPts);
-      // Pre-warm next logo in background
-      void ensureSampled(1 % items.length);
+    async function queueNext() {
+      // Skip an unavailable asset and keep showing the current logo if none load.
+      for (let offset = 1; offset < items.length; offset += 1) {
+        const candidate = (activeIdx + offset) % items.length;
+        const frame = await getFrame(candidate);
+        if (cancelled) return;
+        if (frame) {
+          nextIdx = candidate;
+          nextFrame = frame;
+          return;
+        }
+      }
+    }
 
-      cycleStart = performance.now();
-      lastTime = cycleStart;
+    async function start() {
+      const first = await getFrame(activeIdx);
+      if (cancelled || !first) return;
+      let active = first;
+      void queueNext();
 
       const tick = (now: number) => {
         if (cancelled) return;
         rafId = requestAnimationFrame(tick);
+        const dt = lastTime ? Math.min(now - lastTime, 34) : 0;
+        lastTime = now;
+        if (!inView || document.hidden) return;
 
-        if (!inView || !tabVisible) {
-          lastTime = now;
+        elapsed += dt;
+        if (!nextFrame) elapsed = Math.min(elapsed, HOLD_MS);
+        const x = width / 2;
+        const y = height / 2 - 14;
+        const paintLogo = (frame: LogoFrame, alpha: number) => {
+          const size = logoSizeFor(frame.image, logoEdge);
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(frame.image, x - size.width / 2, y - size.height / 2, size.width, size.height);
+        };
+
+        if (elapsed <= HOLD_MS || !nextFrame) {
+          if (needsPaint) {
+            ctx.clearRect(0, 0, width, height);
+            paintLogo(active, 1);
+            fallback.style.visibility = "hidden";
+            needsPaint = false;
+          }
           return;
         }
 
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        const elapsed = now - cycleStart;
-
-        const cx = width / 2;
-        const cy = height / 2 - 14;
-
-        if (elapsed < HOLD_MS) {
-          // Stage 1: Sharp SVG visible
-          if (phase !== "hold") setPhase("hold");
-          ctx.clearRect(0, 0, width, height);
-        } else if (elapsed < HOLD_MS + EXPLODE_MS) {
-          // Stage 2: Explode into colored dots
-          if (!explodedPrepared) {
-            explodedPrepared = true;
-            setPhase("explode");
-            const pts = pointCache[currentIdx] ?? [];
-            prepareExplosion(pts);
-            void ensureSampled(upcomingIdx);
+        ctx.clearRect(0, 0, width, height);
+        if (elapsed < HOLD_MS + EXPLODE_MS) {
+          if (phase !== "explode") {
+            phase = "explode";
+            prepareExplosion(active.points);
           }
-
-          const t = (elapsed - HOLD_MS) / EXPLODE_MS;
-          const drag = 1 - 2.3 * dt;
-
-          ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < particleCount; i += 1) {
-            const p = particles[i];
+          const blend = smoothstep((elapsed - HOLD_MS) / HANDOFF_MS);
+          paintLogo(active, 1 - blend);
+          ctx.globalAlpha = blend;
+          const seconds = dt / 1000;
+          const drag = 1 - 2.3 * seconds;
+          for (const p of particles) {
+            const previousX = p.x;
             p.vx *= drag;
             p.vy *= drag;
-            // Gentle curl swirl during explosion
-            const swirlForce = 1.6 * dt;
-            const px = p.x;
-            p.x += p.vx * dt - p.y * swirlForce * 0.4;
-            p.y += p.vy * dt + px * swirlForce * 0.4;
-
-            ctx.fillStyle = `rgba(${p.r | 0},${p.g | 0},${p.b | 0},${0.95 - t * 0.05})`;
-            ctx.fillRect(cx + p.x, cy + p.y, p.size, p.size);
+            p.x += (p.vx - p.y * 0.64) * seconds * blend;
+            p.y += (p.vy + previousX * 0.64) * seconds * blend;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(x + p.x, y + p.y, p.size, p.size);
           }
         } else if (elapsed < HOLD_MS + EXPLODE_MS + SWIRL_MS) {
-          // Stage 3: Swirl and reassemble into next logo
-          if (!swirlPrepared) {
-            swirlPrepared = true;
-            setPhase("swirl");
-            setNextIndex(upcomingIdx);
-            const targetPts = pointCache[upcomingIdx] ?? [];
-            prepareSwirlTarget(targetPts);
-            void ensureSampled((upcomingIdx + 1) % items.length);
+          if (phase !== "swirl") {
+            phase = "swirl";
+            prepareSwirl(nextFrame.points);
           }
+          const t = (elapsed - HOLD_MS - EXPLODE_MS) / SWIRL_MS;
+          const ease = easeInOutCubic(t);
+          const vortex = Math.sin(t * Math.PI) * (compact ? 22 : 34);
 
-          const rawT = (elapsed - HOLD_MS - EXPLODE_MS) / SWIRL_MS;
-          const ease = easeInOutCubic(Math.min(1, Math.max(0, rawT)));
-          const vortex = Math.sin(rawT * Math.PI) * (isMobile ? 22 : 34);
-
-          ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < particleCount; i += 1) {
-            const p = particles[i];
-            const bx = p.sx + (p.tx - p.sx) * ease;
-            const by = p.sy + (p.ty - p.sy) * ease;
-            const angle = p.angle + rawT * p.spin * 2.2;
-            p.x = bx + Math.cos(angle) * vortex;
-            p.y = by + Math.sin(angle) * vortex;
-
-            p.r = p.sr + (p.tr - p.sr) * ease;
-            p.g = p.sg + (p.tg - p.sg) * ease;
-            p.b = p.sb + (p.tb - p.sb) * ease;
-
-            ctx.fillStyle = `rgb(${p.r | 0},${p.g | 0},${p.b | 0})`;
-            ctx.fillRect(cx + p.x, cy + p.y, p.size, p.size);
+          ctx.globalAlpha = 1;
+          for (const p of particles) {
+            const angle = p.angle + t * p.spin * 2.2;
+            p.x = p.sx + (p.tx - p.sx) * ease + Math.cos(angle) * vortex;
+            p.y = p.sy + (p.ty - p.sy) * ease + Math.sin(angle) * vortex;
+            const red = (p.sr + (p.tr - p.sr) * ease) | 0;
+            const green = (p.sg + (p.tg - p.sg) * ease) | 0;
+            const blue = (p.sb + (p.tb - p.sb) * ease) | 0;
+            ctx.fillStyle = `rgb(${red},${green},${blue})`;
+            ctx.fillRect(x + p.x, y + p.y, p.size, p.size);
           }
         } else if (elapsed < TOTAL_CYCLE_MS) {
-          // Stage 4: Settle & fade particles into sharp SVG
           if (phase !== "settle") {
-            setPhase("settle");
-            setIndex(upcomingIdx);
+            phase = "settle";
+            currentIndex.current = nextIdx;
+            setIndex(nextIdx);
+            for (const p of particles) p.color = `rgb(${p.tr},${p.tg},${p.tb})`;
           }
-
-          const rawT = (elapsed - HOLD_MS - EXPLODE_MS - SWIRL_MS) / SETTLE_MS;
-          const alpha = 1 - easeOutCubic(Math.min(1, Math.max(0, rawT)));
-
-          ctx.clearRect(0, 0, width, height);
-          if (alpha > 0.02) {
-            for (let i = 0; i < particleCount; i += 1) {
-              const p = particles[i];
-              ctx.fillStyle = `rgba(${p.tr | 0},${p.tg | 0},${p.tb | 0},${alpha})`;
-              ctx.fillRect(cx + p.tx, cy + p.ty, p.size, p.size);
-            }
+          const blend = smoothstep((elapsed - TOTAL_CYCLE_MS + SETTLE_MS) / SETTLE_MS);
+          ctx.globalAlpha = 1 - blend;
+          for (const p of particles) {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(x + p.tx, y + p.ty, p.size, p.size);
           }
+          paintLogo(nextFrame, blend);
         } else {
-          // Advance to next cycle
-          currentIdx = upcomingIdx;
-          upcomingIdx = (upcomingIdx + 1) % items.length;
-          explodedPrepared = false;
-          swirlPrepared = false;
-          cycleStart = now;
-          setIndex(currentIdx);
-          setPhase("hold");
+          activeIdx = nextIdx;
+          active = nextFrame;
+          nextFrame = null;
+          phase = "hold";
+          elapsed = 0;
+          needsPaint = false;
+          paintLogo(active, 1);
+          void queueNext();
         }
+        ctx.globalAlpha = 1;
       };
 
       rafId = requestAnimationFrame(tick);
-    };
+    }
 
     void start();
 
@@ -462,62 +421,34 @@ export function TechShowcase({
       cancelled = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
+      observer.disconnect();
+      ctx.clearRect(0, 0, width, height);
+      fallback.style.visibility = "";
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, reducedMotion, items]);
+  }, [theme, compact, reducedMotion, items]);
 
-  const activeItem = items[index];
-  const displaySrc =
-    theme === "light" && activeItem.lightSrc ? activeItem.lightSrc : activeItem.src;
-  const showSharpSvg = reducedMotion || phase === "hold" || phase === "settle";
-  const labelIndex = phase === "swirl" || phase === "settle" ? nextIndex : index;
-  const labelItem = items[labelIndex] ?? activeItem;
+  const active = items[index] ?? items[0];
+  if (!active) return null;
+  const src = theme === "light" && active.lightSrc ? active.lightSrc : active.src;
 
   return (
     <div
       ref={containerRef}
-      className={cx(
-        "relative flex h-[320px] w-full max-w-[480px] flex-col items-center justify-center select-none sm:h-[380px] lg:h-[440px]",
-        className,
-      )}
-      aria-label={`Technology stack: ${labelItem.name}`}
+      className={cx("relative h-[320px] w-full max-w-[480px] select-none sm:h-[380px] lg:h-[440px]", className)}
+      role="img"
+      aria-label={`Technology stack: ${active.name}`}
     >
-      {/* Transparent 60fps Particle Canvas with generous bleed so particles never clip */}
-      {!reducedMotion ? (
-        <canvas
-          ref={canvasRef}
-          className="pointer-events-none absolute -inset-24 h-[calc(100%+12rem)] w-[calc(100%+12rem)]"
-          aria-hidden="true"
-        />
-      ) : null}
-
-      {/* Sharp Official SVG Overlay */}
-      <div className="relative z-10 flex -translate-y-3.5 items-center justify-center">
-        <div
-          className={cx(
-            "relative flex h-[160px] w-[160px] items-center justify-center transition-opacity md:h-[220px] md:w-[220px]",
-            phase === "settle" ? "duration-300" : "duration-150",
-            showSharpSvg ? "opacity-100" : "opacity-0",
-          )}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={displaySrc}
-            alt={activeItem.name}
-            className="max-h-full max-w-full object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-            draggable={false}
-          />
-        </div>
+      {!reducedMotion && (
+        <canvas ref={canvasRef} aria-hidden="true"
+          className="pointer-events-none absolute -inset-24 h-[calc(100%+12rem)] w-[calc(100%+12rem)]" />
+      )}
+      <div ref={fallbackRef} aria-hidden="true" className="absolute top-[calc(50%-14px)] left-1/2 grid size-40 -translate-x-1/2 -translate-y-1/2 place-items-center md:size-[220px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" className="max-h-full max-w-full object-contain" draggable={false} />
       </div>
-
-      {/* Technology Name Below */}
-      <div className="relative z-10 mt-4 flex flex-col items-center text-center">
-        <p className="font-display text-base font-medium tracking-[0.04em] text-text transition-opacity duration-300 sm:text-lg">
-          {labelItem.name}
-        </p>
-      </div>
+      <p aria-hidden="true" className="absolute inset-x-0 top-[calc(50%+82px)] text-center font-display text-base font-medium tracking-[0.04em] text-text sm:text-lg md:top-[calc(50%+112px)]">
+        {active.name}
+      </p>
     </div>
   );
 }
