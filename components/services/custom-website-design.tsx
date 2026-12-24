@@ -497,17 +497,7 @@ export function CustomWebsiteDesign({
 
       {/* 4. CASE STUDY PROOF (Archiloom Studio) */}
       <section className="overflow-hidden rounded-3xl border border-border bg-surface-1 shadow-[inset_0_1px_0_var(--highlight)]">
-        <div className="grid items-center lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative min-h-[260px] h-full w-full border-b border-border bg-surface-2 lg:min-h-[380px] lg:border-r lg:border-b-0">
-            <Image
-              src="/work/archiloom-studio.jpg"
-              alt="Archiloom Studio custom website design showcase"
-              fill
-              sizes="(min-width: 1024px) 52vw, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-
+        <div className="max-w-4xl">
           <div className="p-6 md:p-10">
             <p className={eyebrow}>Live Case Study</p>
             <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.6rem)] leading-[1.08] tracking-[-0.035em] text-text">

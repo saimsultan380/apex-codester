@@ -1,5 +1,8 @@
+import { WebsiteMaintenance, maintenance } from "@/components/services/website-maintenance";
+import { WebsiteRedesign, redesign } from "@/components/services/website-redesign";
 import { WordPressDevelopment, wordpressDesign } from "@/components/services/wordpress-development";
 import { CustomWebsiteDesign, customDesign } from "@/components/services/custom-website-design";
+import { ResponsiveWebDesign, responsiveDesign } from "@/components/services/responsive-web-design";
 import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
 import { canonicalUrl } from "@/lib/site-url";
 import { webGuides } from "@/components/services/web-guides";
@@ -29,12 +32,17 @@ const guides = {
 };
 
 const dedicatedPages = {
+  [maintenance.slug]: { details: maintenance, Component: WebsiteMaintenance },
   [customDesign.slug]: { details: customDesign, Component: CustomWebsiteDesign },
   [wordpressDesign.slug]: { details: wordpressDesign, Component: WordPressDevelopment },
+  [redesign.slug]: { details: redesign, Component: WebsiteRedesign },
+  [responsiveDesign.slug]: { details: responsiveDesign, Component: ResponsiveWebDesign },
 };
 
 function getDedicatedPage(slug: string) {
-  if (slug === customDesign.slug || slug === wordpressDesign.slug) return dedicatedPages[slug];
+  if (Object.hasOwn(dedicatedPages, slug)) {
+    return dedicatedPages[slug as keyof typeof dedicatedPages];
+  }
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -51,7 +59,7 @@ function resolvePage(slug: string) {
   const name = child?.item.label ?? group.label;
   const description = brief?.introduction ?? group.body;
   const guideSlug = child?.item.slug ?? group.slug;
-  const guide = guideSlug === customDesign.slug || guideSlug === wordpressDesign.slug ? undefined : guides[guideSlug];
+  const guide = (guides as Partial<Record<string, React.ReactNode>>)[guideSlug];
   return { group, brief, guide, name, description, url: canonicalUrl(`/services/${slug}/`) };
 }
 

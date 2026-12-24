@@ -69,7 +69,7 @@ export function MenuOverlay({
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[60] overflow-y-auto bg-bg/80 backdrop-blur-xl"
+          className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-bg/85 backdrop-blur-xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -87,9 +87,10 @@ export function MenuOverlay({
                 {nav.menuClose}
               </button>
             </div>
-            <div className="grid flex-1 items-end gap-12 py-10 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
+            <div className="grid flex-1 items-start gap-8 py-6 md:gap-12 md:py-10 lg:grid-cols-[1.35fr_0.85fr] lg:items-center">
               <motion.nav
                 aria-label="Sections"
+                className="min-w-0"
                 initial="hidden"
                 animate="show"
                 variants={{
@@ -117,7 +118,7 @@ export function MenuOverlay({
                       >
                         <Link
                           href={item.href}
-                          className="block font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.95] tracking-[-0.045em] hover:text-accent"
+                          className="block font-display text-[clamp(2.1rem,5.5vw,5.4rem)] leading-[1.02] tracking-[-0.045em] hover:text-accent"
                           onClick={onClose}
                         >
                           {item.label}
@@ -127,42 +128,47 @@ export function MenuOverlay({
                   ))}
                 </ul>
               </motion.nav>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted">Services</p>
-                <ul className="mt-5 divide-y divide-border border-y border-border">
+                <ul className="mt-4 divide-y divide-border border-y border-border md:mt-5">
                   {services.map((service) => (
                     <li key={service.slug}>
                       <Link
                         href={`/services/${service.slug}/`}
                         onClick={onClose}
-                        className="flex items-baseline justify-between gap-4 py-4 hover:text-accent"
+                        className="flex items-baseline justify-between gap-4 py-3 hover:text-accent md:py-4"
                       >
-                        <span className="font-display text-xl tracking-[-0.03em]">{service.label}</span>
-                        <span className="text-right text-sm text-muted">{service.items.length} offers</span>
+                        <span className="font-display text-lg tracking-[-0.03em] md:text-xl">{service.label}</span>
+                        <span className="shrink-0 text-right text-xs text-muted sm:text-sm">{service.items.length} offers</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                  <div>
+                <div className="mt-7 grid gap-6 sm:grid-cols-2 md:mt-8">
+                  <div className="min-w-0">
                     <p className="text-xs uppercase tracking-[0.18em] text-muted">Email</p>
-                    <p className="mt-2 text-lg">{site.email}</p>
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="mt-2 inline-block break-all text-base text-text hover:text-accent sm:text-lg"
+                    >
+                      {site.email}
+                    </a>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs uppercase tracking-[0.18em] text-muted">Social</p>
-                    <ul className="mt-2 space-y-1">
+                    <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
                       {site.socials.map((social) => (
                         <li key={social.label}>
                           <a
                             href={social.href}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="group inline-flex min-h-10 items-center gap-2.5 rounded-full pr-3 text-sm text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="group inline-flex min-h-10 items-center gap-2 rounded-full pr-2 text-sm text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
                             <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-surface-1 group-hover:border-accent/40">
                               <SocialIcon label={social.label} />
                             </span>
-                            {social.label}
+                            <span className="truncate">{social.label}</span>
                           </a>
                         </li>
                       ))}

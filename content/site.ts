@@ -8,6 +8,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/apex-codester" },
     { label: "Instagram", href: "https://www.instagram.com/apexcodester?gwpx=MTN0N2hqcDhyaTJn" },
     { label: "TikTok", href: "https://www.tiktok.com/@apexcodester?_r=1&_t=ZS-96viNIv4JJh" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1LcUMCQNv2/" },
   ],
 } as const;
 
