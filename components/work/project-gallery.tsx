@@ -74,13 +74,13 @@ export function ProjectGallery({ images, client, layout = "compact" }: {
             </button>
           </div>
 
-          <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label={`${client} screenshots`}>
+          <div className={`mt-3 grid gap-2 ${images.length === 6 ? "grid-cols-3" : "grid-cols-4"}`} role="group" aria-label={`${client} screenshots`}>
             {images.map((item, index) => (
               <button key={item.src} type="button" aria-pressed={current === index}
                 onClick={() => setCurrent(index)}
                 className="group min-w-0 rounded-lg border border-border bg-surface-1 p-1 text-left transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:ring-1 aria-pressed:ring-accent">
                 <span className="relative block aspect-[2/1] overflow-hidden rounded-md bg-bg">
-                  <Image src={item.src} alt="" fill sizes="(min-width: 768px) 11vw, 22vw" className="object-contain" />
+                  <Image src={item.src} alt="" fill sizes={images.length === 6 ? "(min-width: 768px) 15vw, 30vw" : "(min-width: 768px) 11vw, 22vw"} className="object-contain" />
                 </span>
                 <span className="sr-only">{item.title}</span>
               </button>
@@ -110,7 +110,7 @@ export function ProjectGallery({ images, client, layout = "compact" }: {
             <X aria-hidden className="size-4" />
           </button>
         </div>
-        <Image src={selected.src} width={selected.width} height={selected.height} alt={`${client} website — ${selected.title}`}
+        <Image src={selected.src} width={selected.width} height={selected.height} alt={`${client} — ${selected.title}`}
           sizes="94vw" className="mx-auto max-h-[68dvh] w-full rounded-lg bg-bg object-contain" />
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="flex gap-2">

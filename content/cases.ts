@@ -4,7 +4,7 @@ export const workPage = {
   eyebrow: "Work",
   title: "Selected work",
   accent: "you can explore.",
-  lede: "Explore four projects in architecture, construction, résumé writing, and payments. Each gallery shows the site’s pages and details.",
+  lede: "Explore websites and business software for architecture, construction, payments, retail, real estate and more. See the pages and workflows in each project gallery.",
 } as const;
 
 export const cases = projects;

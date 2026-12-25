@@ -139,7 +139,7 @@ export function SelectedWork() {
 
           {pageCount > 1 && (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex gap-2" role="group" aria-label="Choose a project slide">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a project slide">
                 {Array.from({ length: pageCount }, (_, page) => (
                   <button
                     key={page}

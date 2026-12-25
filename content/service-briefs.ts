@@ -65,7 +65,7 @@ export const briefs = {
     answer: "We start with an access and dependency review. It identifies missing licenses, unsupported components and any recovery work needed before routine care.",
   },
   "on-page-seo": {
-    introduction: "Help visitors recognize the right page in search and find the answer once they arrive. We align page titles, headings, examples and links with one clear search intent.",
+    introduction: "Improve priority service, product and category pages with search intent mapping, stronger titles, clearer content and relevant internal links.",
     steps: [
       "Compare the queries already bringing impressions with the page’s actual offer.",
       "Rewrite the title, introduction and sections around the buyer’s main questions.",
@@ -76,7 +76,7 @@ export const briefs = {
     answer: "We prioritize pages with useful demand and a clear gap. Some need a better title and a few links, others need a new structure.",
   },
   "technical-seo": {
-    introduction: "Find the technical barriers keeping important pages out of search. We trace crawl paths, rendering, indexing signals and loading performance back to the templates responsible.",
+    introduction: "Find crawl, indexing, rendering and speed issues across key templates. Get prioritized fixes, developer tickets and post-release verification.",
     steps: [
       "Compare crawled URLs with the sitemap and index coverage reports.",
       "Reproduce conflicting directives, duplicate paths and slow templates.",
@@ -87,7 +87,7 @@ export const briefs = {
     answer: "Yes. Each ticket includes affected URLs, the observed issue, the expected behavior and a way to test it after release.",
   },
   "local-seo": {
-    introduction: "Help nearby customers check where you work, what you offer and how to reach you. We align location pages with your business profiles and actual service coverage.",
+    introduction: "Help nearby customers find the right branch or confirm service coverage with Google Business Profile updates, location pages and accurate local listings.",
     steps: [
       "Check names, hours, categories and contact details against business records.",
       "Build location content from real jobs, coverage limits and local questions.",
@@ -98,7 +98,7 @@ export const briefs = {
     answer: "Only where there is distinct information for customers. A single coverage page can explain several nearby areas more clearly.",
   },
   "keyword-research": {
-    introduction: "Decide which pages deserve investment before commissioning copy. We group real customer language by intent, demand and relevance to your offer.",
+    introduction: "Group customer searches by intent, review competing pages and map priority topics to existing or new URLs. Get a publishing plan that reflects your business goals.",
     steps: [
       "Gather terms from sales conversations, existing search data and competitors.",
       "Review results to distinguish research, comparison and purchase searches.",
@@ -109,7 +109,7 @@ export const briefs = {
     answer: "Each cluster has a primary topic, supporting phrases, recommended format, destination URL and an explanation of its priority.",
   },
   "link-building": {
-    introduction: "Earn relevant mentions by giving publishers something useful to cite. We identify audiences, prepare resources and keep a transparent record of outreach.",
+    introduction: "Earn relevant editorial links through publisher research, useful resources and tailored outreach. Track confirmed placements and the visits they send.",
     steps: [
       "Review current references, unlinked mentions and gaps in competitor coverage.",
       "Match original research, guides or tools to relevant publications.",
@@ -120,7 +120,7 @@ export const briefs = {
     answer: "Editors decide what to publish. We agree on research and outreach scope and report confirmed links separately from pending conversations.",
   },
   "seo-audit-strategy": {
-    introduction: "Turn a long list of SEO issues into an ordered plan. We connect technical findings, content gaps and business priorities to the people who can act on them.",
+    introduction: "Review technical issues, search intent, competitors and measurement. Get a prioritized roadmap with evidence, owners and verification steps.",
     steps: [
       "Establish a baseline for index coverage, organic landing pages and conversions.",
       "Investigate weak templates and missing topics using representative URLs.",
@@ -131,7 +131,7 @@ export const briefs = {
     answer: "A public crawl starts the review. Read-only search and analytics access helps us validate patterns and estimate how many visits are affected.",
   },
   "monthly-seo-reports": {
-    introduction: "See which pages gained visibility, which brought qualified enquiries and what to change next. We explain movement in the context of releases and seasonality.",
+    introduction: "Review search visibility, organic landing pages and tracked enquiries or sales. Get clear comparisons and an action list for the next month.",
     steps: [
       "Agree on conversion definitions, markets and useful comparison periods.",
       "Separate branded demand from discovery queries and group results by page type.",

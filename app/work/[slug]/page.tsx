@@ -38,7 +38,6 @@ export default async function CasePage({
   const next = getNextCase(slug);
   const nextPreview = next ? projectGalleries[next.id]?.[0] : undefined;
   const gallery = projectGalleries[item.id];
-  const host = item.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
     <>
@@ -56,22 +55,14 @@ export default async function CasePage({
       />
       <div className="px-5 pb-24 md:px-10">
         <div className="mx-auto max-w-[1440px]">
-          <dl className="grid gap-6 border-y border-border py-8 sm:grid-cols-3">
+          <dl className="grid gap-6 border-y border-border py-8 sm:grid-cols-2">
             <div>
               <dt className="text-xs uppercase tracking-[0.16em] text-muted">Field</dt>
               <dd className="mt-2 text-lg">{item.industry}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.16em] text-muted">Place</dt>
-              <dd className="mt-2 text-lg">{item.place || "Not listed"}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.16em] text-muted">Live site</dt>
-              <dd className="mt-2 text-lg">
-                <a href={item.url} target="_blank" rel="noreferrer" className="hover:text-accent">
-                  {host}
-                </a>
-              </dd>
+              <dd className="mt-2 text-lg">{item.place || "Global"}</dd>
             </div>
           </dl>
           {gallery ? (
@@ -79,18 +70,8 @@ export default async function CasePage({
               <h2 id="project-gallery-title" className="mb-5 font-display text-3xl tracking-tight md:text-4xl">Project gallery</h2>
               <ProjectGallery images={gallery} client={item.client} layout="editorial" />
             </section>
-          ) : (
-            <p className="mt-12 max-w-2xl text-lg text-muted">Visit the live site to explore this project.</p>
-          )}
+          ) : null}
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center rounded-full bg-accent px-6 text-sm font-medium text-white"
-            >
-              Visit site
-            </a>
             <ButtonLink href="/contact/" variant="secondary">
               Start a brief
             </ButtonLink>
@@ -113,7 +94,7 @@ export default async function CasePage({
                       src={nextPreview.src}
                       width={nextPreview.width}
                       height={nextPreview.height}
-                      alt={`${next.client} website homepage`}
+                      alt={`${next.client} — ${nextPreview.title}`}
                       sizes="(min-width: 1520px) 1440px, 95vw"
                       className="block h-auto w-full"
                     />

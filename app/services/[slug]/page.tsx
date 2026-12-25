@@ -3,15 +3,36 @@ import { WebsiteRedesign, redesign } from "@/components/services/website-redesig
 import { WordPressDevelopment, wordpressDesign } from "@/components/services/wordpress-development";
 import { CustomWebsiteDesign, customDesign } from "@/components/services/custom-website-design";
 import { ResponsiveWebDesign, responsiveDesign } from "@/components/services/responsive-web-design";
+import { OnPageSeo, onPageSeo } from "@/components/services/on-page-seo";
+import { TechnicalSeo, technicalSeo } from "@/components/services/technical-seo";
+import { LocalSeo, localSeo } from "@/components/services/local-seo";
+import { KeywordResearch, keywordResearch } from "@/components/services/keyword-research";
+import { LinkBuilding, linkBuilding } from "@/components/services/link-building";
+import { SeoAuditStrategy, seoAuditStrategy } from "@/components/services/seo-audit-strategy";
+import { MonthlySeoReports, monthlySeoReports } from "@/components/services/monthly-seo-reports";
+import { ContentWriting, contentWriting } from "@/components/services/content-writing";
+import { BlogWriting, blogWriting } from "@/components/services/blog-writing";
+import { WebsiteCopywriting, websiteCopywriting } from "@/components/services/website-copywriting";
+import { ProductDescriptions, productDescriptions } from "@/components/services/product-descriptions";
+import { AdCopywriting, adCopywriting } from "@/components/services/ad-copywriting";
+import { EcommerceShopify, ecommerceShopify } from "@/components/services/ecommerce-shopify";
+import { ShopifyStoreSetup, shopifyStoreSetup } from "@/components/services/shopify-store-setup";
+import { ShopifyThemeCustomisation, shopifyThemeCustomisation } from "@/components/services/shopify-theme-customisation";
+import { ShopifyStoreManagement, shopifyStoreManagement } from "@/components/services/shopify-store-management";
+import { EcommerceMarketing, ecommerceMarketing } from "@/components/services/ecommerce-marketing";
+import { BusinessSolutions, businessSolutions } from "@/components/services/business-solutions";
+import { CompanyRegistrationSupport, companyRegistrationSupport } from "@/components/services/company-registration-support";
+import { TechnologySourcing, technologySourcing } from "@/components/services/technology-sourcing";
+import { AdsManagement, adsManagement } from "@/components/services/ads-management";
+import { GoogleAdsManagement, googleAdsManagement } from "@/components/services/google-ads-management";
+import { MetaAdsManagement, metaAdsManagement } from "@/components/services/meta-ads-management";
+import { SocialMediaAdvertising, socialMediaAdvertising } from "@/components/services/social-media-advertising";
+import { EmailMarketing, emailMarketing } from "@/components/services/email-marketing";
 import { breadcrumbSchema, pageMetadata, serializeSchema } from "@/lib/seo";
 import { canonicalUrl } from "@/lib/site-url";
 import { webGuides } from "@/components/services/web-guides";
 import { searchGuides } from "@/components/services/search-guides";
-import { writingGuides } from "@/components/services/writing-guides";
-import { commerceGuides } from "@/components/services/commerce-guides";
-import { businessGuides } from "@/components/services/business-guides";
-import { adsGuides } from "@/components/services/ads-guides";
-import { ServiceHeroGraphic } from "@/components/services/service-hero-graphic";
+import { ServiceHeroGraphic, serviceGroupHeroGrid } from "@/components/services/service-hero-graphic";
 import { ButtonLink } from "@/components/ui/button-link";
 import { TechLogo } from "@/components/ui/tech-logo";
 import { briefs } from "@/content/service-briefs";
@@ -25,10 +46,6 @@ import { notFound } from "next/navigation";
 const guides = {
   ...webGuides,
   ...searchGuides,
-  ...writingGuides,
-  ...commerceGuides,
-  ...businessGuides,
-  ...adsGuides,
 };
 
 const dedicatedPages = {
@@ -37,6 +54,31 @@ const dedicatedPages = {
   [wordpressDesign.slug]: { details: wordpressDesign, Component: WordPressDevelopment },
   [redesign.slug]: { details: redesign, Component: WebsiteRedesign },
   [responsiveDesign.slug]: { details: responsiveDesign, Component: ResponsiveWebDesign },
+  [onPageSeo.slug]: { details: onPageSeo, Component: OnPageSeo },
+  [technicalSeo.slug]: { details: technicalSeo, Component: TechnicalSeo },
+  [localSeo.slug]: { details: localSeo, Component: LocalSeo },
+  [keywordResearch.slug]: { details: keywordResearch, Component: KeywordResearch },
+  [linkBuilding.slug]: { details: linkBuilding, Component: LinkBuilding },
+  [seoAuditStrategy.slug]: { details: seoAuditStrategy, Component: SeoAuditStrategy },
+  [monthlySeoReports.slug]: { details: monthlySeoReports, Component: MonthlySeoReports },
+  [contentWriting.slug]: { details: contentWriting, Component: ContentWriting },
+  [blogWriting.slug]: { details: blogWriting, Component: BlogWriting },
+  [websiteCopywriting.slug]: { details: websiteCopywriting, Component: WebsiteCopywriting },
+  [productDescriptions.slug]: { details: productDescriptions, Component: ProductDescriptions },
+  [adCopywriting.slug]: { details: adCopywriting, Component: AdCopywriting },
+  [ecommerceShopify.slug]: { details: ecommerceShopify, Component: EcommerceShopify },
+  [shopifyStoreSetup.slug]: { details: shopifyStoreSetup, Component: ShopifyStoreSetup },
+  [shopifyThemeCustomisation.slug]: { details: shopifyThemeCustomisation, Component: ShopifyThemeCustomisation },
+  [shopifyStoreManagement.slug]: { details: shopifyStoreManagement, Component: ShopifyStoreManagement },
+  [ecommerceMarketing.slug]: { details: ecommerceMarketing, Component: EcommerceMarketing },
+  [businessSolutions.slug]: { details: businessSolutions, Component: BusinessSolutions },
+  [companyRegistrationSupport.slug]: { details: companyRegistrationSupport, Component: CompanyRegistrationSupport },
+  [technologySourcing.slug]: { details: technologySourcing, Component: TechnologySourcing },
+  [adsManagement.slug]: { details: adsManagement, Component: AdsManagement },
+  [googleAdsManagement.slug]: { details: googleAdsManagement, Component: GoogleAdsManagement },
+  [metaAdsManagement.slug]: { details: metaAdsManagement, Component: MetaAdsManagement },
+  [socialMediaAdvertising.slug]: { details: socialMediaAdvertising, Component: SocialMediaAdvertising },
+  [emailMarketing.slug]: { details: emailMarketing, Component: EmailMarketing },
 };
 
 function getDedicatedPage(slug: string) {
@@ -137,7 +179,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <article className="mx-auto max-w-[1360px] px-5 pt-28 pb-10 md:px-10 md:pt-36">
       {structuredData}
-      <header className="grid items-center gap-10 pb-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-24">
+      <header className={serviceGroupHeroGrid}>
         <div className="min-w-0">
           {breadcrumbNav}
           <h1 className="font-display text-[clamp(2.1rem,5vw,4.8rem)] leading-[1.02] tracking-[-0.05em] text-balance [overflow-wrap:anywhere]">

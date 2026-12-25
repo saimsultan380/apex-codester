@@ -1,13 +1,16 @@
 import Image from "next/image";
 import type { ServiceGroup } from "@/content/services";
 
-export function ServiceHeroGraphic({ slug, compact = false }: {
+export const serviceGroupHeroGrid = "grid items-center gap-10 pb-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-24";
+
+export function ServiceHeroGraphic({ slug, src = `/services/${slug}.webp`, compact = false }: {
   slug: ServiceGroup["slug"];
+  src?: string;
   compact?: boolean;
 }) {
   return (
     <Image
-      src={`/services/${slug}.webp`}
+      src={src}
       width={508}
       height={508}
       alt=""

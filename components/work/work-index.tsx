@@ -53,9 +53,6 @@ export function WorkIndex() {
                   <Link href={project.href} aria-label={`View project page for ${project.client}`} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
                     Project page <ArrowUpRight aria-hidden className="size-4" />
                   </Link>
-                  <a href={project.url} aria-label={`Visit ${project.client} website`} target="_blank" rel="noreferrer" className="text-muted hover:text-accent">
-                    Visit live site
-                  </a>
                 </div>
               </div>
             </article>
